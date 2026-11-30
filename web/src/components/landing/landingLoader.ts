@@ -31,13 +31,13 @@ const loadCarouselPage = async (params: EngagementSearchParams, page: number): P
     const loadNextPage =
         result.items.length > 0 && page * DYNAMIC_ENGAGEMENT_PAGE_SIZE < result.total
             ? () => {
-                pending ??= loadCarouselPage(params, page + 1).catch((error: unknown) => {
-                    pending = undefined;
-                    throw error;
-                });
+                  pending ??= loadCarouselPage(params, page + 1).catch((error: unknown) => {
+                      pending = undefined;
+                      throw error;
+                  });
 
-                return pending;
-            }
+                  return pending;
+              }
             : undefined;
     return { engagements: result.items, loadNextPage };
 };
