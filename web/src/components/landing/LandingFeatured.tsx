@@ -30,7 +30,7 @@ export const LandingFeatured = () => {
                                     page.engagements.length.toString(),
                                 )}
                                 heading={
-                                    <Heading2 decorated mt={4}>
+                                    <Heading2 decorated mt={4} mb={0}>
                                         {translate('landing.featuredEngagements')}
                                     </Heading2>
                                 }

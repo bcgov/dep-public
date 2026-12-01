@@ -25,7 +25,7 @@ export const LandingDate = ({ variant = 'new' }: { variant?: 'closingSoon' | 'ne
                         <LandingSection>
                             <EngagementCarousel
                                 heading={
-                                    <Heading2 decorated mt={4}>
+                                    <Heading2 decorated mt={4} mb={0}>
                                         {translate(`landing.dynamicDateSection.${variant}`)}
                                     </Heading2>
                                 }
