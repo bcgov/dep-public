@@ -1,6 +1,6 @@
 ## December 2, 2026
 
-- **Security** Addressed web dependency vulnerabilities:
+- **Security** Addressed web dependency vulnerabilities [🎟️ DEP-354](https://citz-gdx.atlassian.net/browse/DEP-354)
   - Updated Form.io's `i18next` dependency to prevent inherited built-in object corruption and denial of service ([GHSA-6jcc-5g8w-32mx](https://github.com/advisories/GHSA-6jcc-5g8w-32mx)).
     - Added test polyfill for `window.matchMedia` to address issues arising from the change.
   - Updated `glob` to prevent filesystem traversal from continuing after cancellation ([GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)) and limit brace expansion in ignore patterns ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c)).
