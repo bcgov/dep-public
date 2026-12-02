@@ -208,7 +208,7 @@ const EngagementCarousel = ({ engagements, heading, ariaLabel, loadNextPage }: E
             <Grid
                 container
                 size={12}
-                alignItems="center"
+                alignItems="flex-end"
                 justifyContent={heading ? 'space-between' : 'flex-end'}
                 wrap="nowrap"
             >

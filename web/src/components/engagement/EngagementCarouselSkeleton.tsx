@@ -8,7 +8,7 @@ export const EngagementCarouselSkeleton = () => {
     const { setViewportRef, itemsPerSlide, tileWidth } = useCarouselLayout();
     return (
         <Box aria-hidden inert sx={{ width: '100%', minWidth: 0 }}>
-            <Heading2 decorated>
+            <Heading2 decorated mb={0}>
                 <Skeleton variant="text" width="280px" sx={{ maxWidth: '100%' }} />
             </Heading2>
             <Grid ref={setViewportRef} size={12}>
