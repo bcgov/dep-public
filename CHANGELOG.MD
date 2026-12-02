@@ -1,3 +1,12 @@
+## December 2, 2026
+
+- **Security** Addressed web dependency vulnerabilities:
+  - Updated Form.io's `i18next` dependency to prevent inherited built-in object corruption and denial of service ([GHSA-6jcc-5g8w-32mx](https://github.com/advisories/GHSA-6jcc-5g8w-32mx)).
+    - Added test polyfill for `window.matchMedia` to address issues arising from the change.
+  - Updated `glob` to prevent filesystem traversal from continuing after cancellation ([GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)) and limit brace expansion in ignore patterns ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c)).
+  - Updated affected `minimatch` dependencies and removed unused `depcheck` to prevent denial of service through glob pattern amplification ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)) and fix incorrect matching of escaped patterns ([GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)).
+  - Downgraded `react-aria-live` to a version that does not depend on vulnerable `uuid` ([GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq))
+
 ## November 23, 2026
 
 - **Feature** Updated lock modal to link to guide entry for resource locking [🎟️ DEP-360](https://citz-gdx.atlassian.net/browse/DEP-360), [🎟️ DEP-364](https://citz-gdx.atlassian.net/browse/DEP-364)
