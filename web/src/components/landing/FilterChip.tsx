@@ -49,7 +49,9 @@ export const FilterChip = ({
                     boxShadow: elevations.hover,
                 },
                 '&:active:not(.Mui-disabled), &.Mui-active:not(.Mui-disabled)': {
-                    boxShadow: '0 0 8px 12px rgba(0, 0, 0, 0.10) inset',
+                    boxShadow:
+                        '0 0 8px 12px rgba(0, 0, 0, 0.10) inset, 0 2px 2px 0 rgba(0, 0, 0, 0.20) inset, 0 2px 6px 0 rgba(0, 0, 0, 0.12) inset',
+                    backgroundColor: 'gray.20',
                 },
                 background: 'white',
                 color: 'blue.90',
