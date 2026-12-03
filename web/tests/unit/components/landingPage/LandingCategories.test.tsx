@@ -109,10 +109,50 @@ describe('LandingCategories', () => {
     });
 
     afterEach(() => {
+        jest.restoreAllMocks();
         Object.defineProperty(global, 'ResizeObserver', {
             configurable: true,
             value: originalResizeObserver,
         });
+    });
+
+    test('matches category tile widths and fillers when the result viewport resizes', async () => {
+        let width = 701;
+        jest.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
+        mockFetcher.data = {
+            engagements: makePage([
+                { id: 1, name: 'First' },
+                { id: 2, name: 'Second' },
+                { id: 3, name: 'Third' },
+                { id: 4, name: 'Fourth' },
+            ]),
+        };
+        renderCategories();
+
+        expect(screen.getAllByTestId('engagement-tile')[0].parentElement).toHaveStyle({ width: '100%' });
+        expect(screen.queryByTestId('featured-carousel-filler')).not.toBeInTheDocument();
+        width = 702;
+        await act(() => TestResizeObserver.instances.forEach((observer) => observer.trigger()));
+        expect(screen.getAllByTestId('engagement-tile')[0].parentElement).toHaveStyle({ width: 'calc(50% - 8px)' });
+        expect(screen.queryByTestId('featured-carousel-filler')).not.toBeInTheDocument();
+        width = 1061;
+        await act(() => TestResizeObserver.instances.forEach((observer) => observer.trigger()));
+        expect(screen.getAllByTestId('engagement-tile')[0].parentElement).toHaveStyle({ width: '343px' });
+        expect(screen.getAllByTestId('featured-carousel-filler')).toHaveLength(2);
+    });
+
+    test('measures the result viewport when it appears after categories finish loading', async () => {
+        jest.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(600);
+        mockSuspendAwait = true;
+        mockLoaderData = { categories: new Promise(() => {}) };
+        mockFetcher.data = { engagements: makePage([{ id: 1, name: 'First' }]) };
+        const { rerender } = renderCategories();
+        expect(screen.queryByTestId('engagement-tile')).not.toBeInTheDocument();
+
+        mockLoaderData = { categories: [] };
+        await act(async () => rerender(<LandingCategories />));
+        expect(screen.getByTestId('engagement-tile').parentElement).toHaveStyle({ width: '100%' });
+        expect(screen.queryByTestId('featured-carousel-filler')).not.toBeInTheDocument();
     });
 
     test('filters categories, updates pressed state, and loads the matching search URL', async () => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import EngagementCarousel, { getItemsPerSlide, getTileGap } from 'components/engagement/EngagementCarousel';
 import { createDefaultEngagement } from 'models/engagement';
@@ -73,6 +73,44 @@ describe('EngagementCarousel', () => {
         rerender(<EngagementCarousel engagements={makeEngagements(2)} />);
         expect(screen.getAllByTestId('tile')).toHaveLength(2);
         expect(pips()).toHaveLength(0);
+    });
+
+    test('loads pages in the background and retries the failed page', async () => {
+        const initial = makeEngagements(2);
+        const additional = makeEngagements(5).slice(2);
+        const last = jest.fn().mockResolvedValue({ engagements: additional.slice(1) });
+        const next = jest
+            .fn()
+            .mockRejectedValueOnce(new Error('Unavailable'))
+            .mockResolvedValueOnce({ engagements: [additional[0], initial[0]], loadNextPage: last });
+
+        render(<EngagementCarousel engagements={initial} loadNextPage={next} />);
+        expect(screen.getAllByTestId('tile')).toHaveLength(2);
+        expect(await screen.findByRole('alert')).toHaveTextContent('engagementCarousel.loadError');
+        expect(screen.getAllByTestId('tile')).toHaveLength(2);
+        fireEvent.click(screen.getByRole('button', { name: 'engagementCarousel.retry' }));
+        await waitFor(() => expect(screen.getAllByTestId('tile')).toHaveLength(5));
+        expect(next).toHaveBeenCalledTimes(2);
+        expect(last).toHaveBeenCalledTimes(1);
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        expect(screen.getByRole('region')).toHaveAttribute(
+            'aria-label',
+            'Engagements carousel, 5 engagements available.',
+        );
+    });
+
+    test('ignores a pending page when the carousel source changes', async () => {
+        let resolvePage: (page: { engagements: ReturnType<typeof makeEngagements> }) => void = () => {};
+        const pending = new Promise<{ engagements: ReturnType<typeof makeEngagements> }>((resolve) => {
+            resolvePage = resolve;
+        });
+        const initial = makeEngagements(1);
+        const next = jest.fn(() => pending);
+        const { rerender } = render(<EngagementCarousel engagements={initial} loadNextPage={next} />);
+        await waitFor(() => expect(next).toHaveBeenCalled());
+        rerender(<EngagementCarousel engagements={makeEngagements(2)} />);
+        await act(async () => resolvePage({ engagements: makeEngagements(5).slice(2) }));
+        expect(screen.getAllByTestId('tile')).toHaveLength(2);
     });
 
     test('constrains the carousel region to its parent instead of its content width', () => {

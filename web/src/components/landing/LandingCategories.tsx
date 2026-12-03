@@ -1,5 +1,5 @@
 import React, { Suspense, useLayoutEffect } from 'react';
-import { getTileWidth, getItemsPerSlide as getItemsPerRow } from 'components/engagement/EngagementCarousel';
+import { getItemsPerSlide, useCarouselLayout } from 'components/engagement/useCarouselLayout';
 import LandingSection from './LandingSection';
 import { Heading2 } from 'components/common/Typography';
 import { LandingLoaderData } from './landingLoader';
@@ -34,25 +34,13 @@ export const LandingCategories = () => {
     React.useEffect(() => {
         fetcher.load(`${getPath(ROUTES.PUBLIC_SEARCH)}?${params}`);
     }, [selectedTaxon, selectedValue]);
-    const [itemsPerRow, setItemsPerRow] = React.useState(getItemsPerRow(window.innerWidth));
-    const [viewport, setViewport] = React.useState<HTMLDivElement | null>(null);
+    const {
+        setViewportRef,
+        itemsPerSlide: itemsPerRow,
+        tileWidth: engagementTileWidth,
+    } = useCarouselLayout(getItemsPerSlide(window.innerWidth));
     const [scrollContainer, setScrollContainer] = React.useState<HTMLDivElement | null>(null);
     const [scrollSide, setScrollSide] = React.useState<'left' | 'right' | 'both' | null>(null);
-
-    // Refresh items-per-slide and tile gap when the viewport width changes.
-    useLayoutEffect(() => {
-        if (!viewport) return;
-        const update = () => {
-            if (viewport.clientWidth > 0) {
-                setItemsPerRow(getItemsPerRow(viewport.clientWidth));
-            }
-        };
-        update();
-        if (typeof ResizeObserver === 'undefined') return;
-        const observer = new ResizeObserver(update);
-        observer.observe(viewport);
-        return () => observer.disconnect();
-    }, [viewport]);
 
     // Update scroll side based on scroll position of the container.
     useLayoutEffect(() => {
@@ -90,8 +78,6 @@ export const LandingCategories = () => {
         scrollContainer.scrollBy({ left: direction === 'left' ? -scrollAmount : scrollAmount, behavior: 'smooth' });
     };
 
-    const engagementTileWidth = getTileWidth(itemsPerRow);
-
     const fillerTileCount = (engagements: Awaited<EngagementSearchLoaderData['engagements']>) => {
         const totalItems = engagements.items.length;
         const itemsOnLastSlide = totalItems % itemsPerRow; // remainder after dividing total items by items per row
@@ -121,10 +107,10 @@ export const LandingCategories = () => {
         <Suspense>
             <Await resolve={loaderData.categories}>
                 {(categories) => (
-                    <LandingSection innerStyles={{ flexDirection: 'row' }}>
+                    <LandingSection innerStyles={{ flexDirection: 'column' }}>
                         <Heading2 decorated>{translate('landing.categorySection.title')}</Heading2>
                         {/* Scrollable container for category chips */}
-                        <Grid container direction="row">
+                        <Grid size={12} container direction="row">
                             <SolidIconButton
                                 onClick={() => nudgeScroll('left')}
                                 aria-label={translate('landing.categorySection.scrollBack')}
@@ -198,7 +184,7 @@ export const LandingCategories = () => {
                                         <Grid
                                             container
                                             width="100%"
-                                            ref={setViewport}
+                                            ref={setViewportRef}
                                             my={3}
                                             gap={2}
                                             justifyContent="space-between"
@@ -263,7 +249,7 @@ const EngagementsSkeleton = () => (
             ))}
         </Grid>
         <Grid size={12}>
-            <Link>
+            <Link size="large">
                 <Skeleton variant="text" width="250px" />
             </Link>
         </Grid>
