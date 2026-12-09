@@ -5,7 +5,7 @@ licenseplate: e903c2
 app:
   ratelimits:
     enabled: true # Enable or disable rate limiting
-    http: 60 # Max HTTP requests per 3 seconds
+    http: 60 # Max HTTP requests per 10 seconds
     tcp: 65 # Max TCP connections per 3 seconds
 
 ingress:

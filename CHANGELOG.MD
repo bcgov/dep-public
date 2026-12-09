@@ -1,3 +1,17 @@
+## December 9, 2026
+
+- **Feature** Increased TCP connection rate limit for analytics API [🎟️ DEP-322](https://citz-gdx.atlassian.net/browse/DEP-322)
+  - Updated comments in Openshift templates/values files to reflect that HTTP connection rate limit is per 10 seconds and TCP connection rate limit is per 3 seconds
+  - Updated rate limits based on observed request patterns:
+    - Web:
+      - HTTP: 90 -> 240 per 10 seconds
+    - API:
+      - HTTP: 60 -> 180 per 10 seconds
+      - TCP: 65 -> 100 per 3 seconds
+    - Analytics API:
+      - HTTP: 40 -> 100 per 10 seconds
+      - TCP: 45 -> 90 per 3 seconds
+
 ## November 23, 2026
 
 - **Feature** Updated lock modal to link to guide entry for resource locking [🎟️ DEP-360](https://citz-gdx.atlassian.net/browse/DEP-360), [🎟️ DEP-364](https://citz-gdx.atlassian.net/browse/DEP-364)
