@@ -31,7 +31,7 @@
     "footer": {
         "acknowledgement": "The B.C. Public Service acknowledges the territories of First Nations around B.C. and is grateful to carry out our work on these lands. We acknowledge the rights, interests, priorities, and concerns of all Indigenous Peoples - First Nations, Métis, and Inuit - respecting and acknowledging their distinct cultures, histories, rights, laws, and governments.",
         "moreInfo": {
-            "title": "MORE INFO",
+            "title": "More info",
             "home": "Home",
             "about": "About gov.bc.ca",
             "disclaimer": "Disclaimer",
@@ -52,7 +52,8 @@
         "apiVersion": "API version"
     },
     "feedback": {
-        "websiteFeedback": "Website Feedback",
+        "question": "How was your visit today?",
+        "websiteFeedback": "Share feedback",
         "notification": {
             "success": "Your Feedback has been sent.",
             "error": "Error occurred while sending your feedback."
