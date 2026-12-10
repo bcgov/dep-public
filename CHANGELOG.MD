@@ -6,6 +6,7 @@
     - Changed Home link to public base URL
         - All other links are still going to the usual external gov.bc.ca places
     - Checked that copyright date is always the current year (already working)
+- **Feature** Updated lock modal to link to guide entry for resource locking [🎟️ DEP-360](https://citz-gdx.atlassian.net/browse/DEP-360), [🎟️ DEP-364](https://citz-gdx.atlassian.net/browse/DEP-364)
 
 ## November 18, 2026
 
