@@ -70,7 +70,7 @@ describe('Footer component tests', () => {
         expect(screen.getByTestId('feedback-button')).toBeVisible();
     });
 
-    test.each([['footer.acknowledgement'], ['footer.moreInfo.title'], ['footer.login'], ['footer.statement.sentence']])(
+    test.each(['footer.acknowledgement', 'footer.moreInfo.title', 'footer.login', /footer\.statement\.sentence/])(
         'renders %s',
         (text) => {
             render(
@@ -101,7 +101,7 @@ describe('Footer component tests', () => {
         expect(screen.getByText(text)).toBeInTheDocument();
     });
 
-    test.each([['footer.statement.methods'], ['footer.statement.or'], ['footer.statement.centre']])(
+    test.each([/footer\.statement\.methods/, /footer\.statement\.or/, /footer\.statement\.centre/])(
         'renders accessibility text %s',
         (text) => {
             render(
