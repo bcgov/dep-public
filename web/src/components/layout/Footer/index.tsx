@@ -4,10 +4,8 @@ import React, { Suspense, useState } from 'react';
 import { ReactComponent as BCLogo } from 'assets/images/BritishColumbiaLogoDarkCropped.svg';
 import { Layout, Palette, colors } from 'styles/Theme';
 import { faCodePullRequest, faCodeFork } from '@fortawesome/pro-solid-svg-icons';
-import UserService from 'services/userService';
 import { useAppSelector, useAppTranslation } from 'hooks';
 import { Unless, When } from 'react-if';
-import { getBaseUrl } from 'helper';
 import { Link } from 'components/common/Navigation';
 import { VersionInfo } from 'services/versionService';
 import { AppConfig } from 'config';
@@ -86,23 +84,16 @@ const VersionInfoDisplay = ({
 };
 
 const Footer = () => {
-    const baseURL = getBaseUrl();
     const { t: translate } = useAppTranslation();
     const isLoggedIn = useAppSelector((state) => state.user.authentication.authenticated);
     const loaderData = useRouteLoaderData('authenticated-root') as AuthenticatedRootLoaderData | undefined;
     const isEngagementPage = document.querySelector('#hero') && document.querySelector('#description');
     const [isVersionExpanded, setIsVersionExpanded] = useState(false);
 
-    const linkStyles = {
-        fontSize: '14px',
-        color: Palette.text.primary,
-        '&:hover': { color: Palette.primary.light },
-    };
-
     const base = 'https://www2.gov.bc.ca/gov/content';
 
     const moreInfoLinks = [
-        { label: translate('footer.moreInfo.home'), href: baseURL }, // Tenant home, not gov.bc.ca
+        { label: translate('footer.moreInfo.home'), to: getPath(ROUTES.PUBLIC_LANDING) }, // Tenant home, not gov.bc.ca
         { label: translate('footer.moreInfo.about'), href: `${base}/about-gov-bc-ca` },
         { label: translate('footer.moreInfo.disclaimer'), href: `${base}/home/disclaimer` },
         { label: translate('footer.moreInfo.privacy'), href: `${base}/home/privacy` },
@@ -128,9 +119,9 @@ const Footer = () => {
                 size={12}
                 p="2rem"
                 px={{ xs: '1rem', sm: '2rem' }}
-                borderTop="4px solid #fbd389"
-                borderBottom="4px solid #fbd389"
-                sx={{ backgroundColor: '#252423' }}
+                bgcolor="#252423"
+                borderColor="#FBD389"
+                sx={{ borderWidth: '4px 0 4px 0', borderStyle: 'solid' }}
             >
                 <p
                     style={{
@@ -167,40 +158,36 @@ const Footer = () => {
                     justifyContent="space-between"
                 >
                     {/* Footer BC Gov Logo */}
-                    <Stack spacing={3} height="100%" direction="column" p={0} width={{ xs: '100%', md: '50%' }}>
+                    <Stack spacing={0.5} height="100%" direction="column" p={0} width={{ xs: '100%', md: '50%' }}>
                         <Link underline="none" href="https://www2.gov.bc.ca">
                             <Box
                                 component={BCLogo}
-                                p="0.5rem 0 0"
-                                mb="1rem"
-                                width="8.125rem"
+                                p="0.75rem 0.75rem 0.75rem 0"
+                                width="8.25rem"
                                 maxWidth="100%"
                                 alt="Government of British Columbia Logo"
                             />
                         </Link>
 
                         {/* Footer accessibility paragraph and link */}
-                        <p
-                            style={{
-                                margin: '0',
-                                fontSize: '14px',
-                                display: 'inline',
-                                maxWidth: '20.25rem',
-                                paddingBottom: '2rem',
-                            }}
-                        >
-                            <span>{translate('footer.statement.sentence')} </span>
+                        <BodyText size="small" maxWidth="20.25rem" pb="2rem" m={0}>
+                            {translate('footer.statement.sentence') + ' '}
                             <Link
-                                sx={linkStyles}
+                                color="text.primary"
+                                size="small"
                                 href="https://www2.gov.bc.ca/gov/content/home/get-help-with-government-services"
                             >
                                 {translate('footer.statement.methods')}
                             </Link>
-                            <span> {translate('footer.statement.or')} </span>
-                            <Link sx={linkStyles} href="https://www2.gov.bc.ca/gov/content/home/services-a-z">
+                            {' ' + translate('footer.statement.or') + ' '}
+                            <Link
+                                color="text.primary"
+                                size="small"
+                                href="https://www2.gov.bc.ca/gov/content/home/services-a-z"
+                            >
                                 {translate('footer.statement.centre')}
                             </Link>
-                        </p>
+                        </BodyText>
                     </Stack>
 
                     {/* Footer more info */}
@@ -211,7 +198,7 @@ const Footer = () => {
                         flexBasis="auto"
                         maxWidth="100%"
                     >
-                        <Heading2 sx={{ fontSize: '14px', m: '0 0 1rem', color: colors.type.regular.secondary }}>
+                        <Heading2 sx={{ fontSize: '12px', m: '0 0 1rem', textTransform: 'uppercase' }}>
                             {translate('footer.moreInfo.title')}
                         </Heading2>
                         <ul
@@ -225,8 +212,8 @@ const Footer = () => {
                             }}
                         >
                             {moreInfoLinks.map((link) => (
-                                <li key={link.href} style={{ marginBottom: '1rem' }}>
-                                    <Link href={link.href} sx={linkStyles}>
+                                <li key={link.to ?? link.href} style={{ marginBottom: '1rem' }}>
+                                    <Link href={link.href} to={link.to} size="small" color="text.secondary">
                                         {link.label}
                                     </Link>
                                 </li>
@@ -269,20 +256,10 @@ const Footer = () => {
                     {/* Footer login link */}
                     <Unless condition={isLoggedIn}>
                         <Link
-                            href="/"
-                            onClick={(event) => {
-                                event.preventDefault();
-                                const currentUrl = new URL(globalThis.location.href);
-                                const basePath = new URL(baseURL).pathname.replace(/\/$/, '');
-                                const currentPath = currentUrl.pathname.replace(/\/$/, '');
-                                const isOnPublicLanding = currentPath === basePath;
-                                const redirectUri = isOnPublicLanding
-                                    ? `${baseURL}${getPath(ROUTES.HOME)}`
-                                    : currentUrl.toString();
-
-                                UserService.doLogin(redirectUri);
-                            }}
-                            sx={linkStyles}
+                            // Navigate to admin home, triggering login flow
+                            to={getPath(ROUTES.HOME)}
+                            size="small"
+                            color="text.primary"
                         >
                             {translate('footer.login')}
                         </Link>

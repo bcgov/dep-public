@@ -88,15 +88,10 @@ export const FeedbackModal = () => {
             <BodyText bold color={colors.surface.blue[100]}>
                 {translate('feedback.question')}
             </BodyText>
-            <Button
-                variant="secondary"
-                data-testid="feedback-button"
-                onClick={() => setIsOpen(true)}
-                sx={{ boxShadow: 'none' }}
-            >
+            <Button variant="secondary" data-testid="feedback-button" onClick={() => setIsOpen(true)} size="small">
                 {translate('feedback.websiteFeedback')}
             </Button>
-            <Modal disableScrollLock aria-labelledby="modal-title" open={isOpen} onClose={() => handleClose()}>
+            <Modal aria-labelledby="modal-title" open={isOpen} onClose={() => handleClose()}>
                 <Grid
                     container
                     direction="row"
