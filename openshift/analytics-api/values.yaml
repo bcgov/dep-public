@@ -3,8 +3,8 @@ app:
   licenseplate: e903c2
   ratelimits:
     enabled: true # Enable or disable rate limiting
-    http: 40 # Max HTTP requests per 3 seconds
-    tcp: 45 # Max TCP connections per 3 seconds
+    http: 100 # Max HTTP requests per 10 seconds
+    tcp: 90 # Max TCP connections per 3 seconds
 
 hpa:
   minReplicas: 2

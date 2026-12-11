@@ -3,7 +3,7 @@ app:
   licenseplate: e903c2
   ratelimits:
     enabled: true # Enable or disable rate limiting
-    http: 90 # Max HTTP requests per 3 seconds
+    http: 240 # Max HTTP requests per 10 seconds
     tcp: 100 # Max TCP connections per 3 seconds
 
 deployment:
