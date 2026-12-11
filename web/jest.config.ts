@@ -123,6 +123,7 @@ const config: Config.InitialOptions = {
     setupFiles: [
         '<rootDir>/tests/unit/components/polyfillTextEncoding.ts',
         '<rootDir>/tests/unit/components/polyfills/fetch.ts',
+        '<rootDir>/tests/unit/components/polyfills/matchMedia.ts',
         '<rootDir>/tests/unit/components/setEnvVars.tsx',
         '<rootDir>/public/config/config.js',
     ],
