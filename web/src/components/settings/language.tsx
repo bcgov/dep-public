@@ -8,7 +8,7 @@ import { useAppDispatch } from 'hooks';
 import { openNotification } from 'services/notificationService/notificationSlice';
 import { Grid2 as Grid } from '@mui/material';
 import { Awaited } from 'utils';
-import { useFetcher, useLoaderData } from 'react-router';
+import { useLoaderData } from 'react-router';
 import { LanguageLoaderData } from 'engagements/admin/config/LanguageLoader';
 
 export const addOrRemoveLanguage = async (
@@ -54,7 +54,6 @@ const LanguageAdminPanel = () => {
     useEffect(() => {
         setExistingTenantLanguages(tenantLanguages);
     }, [tenantLanguages]);
-    
 
     const handleLanguagesChange = async (newTenantLanguages: Language[]): Promise<void> => {
         setIsLoading(true);

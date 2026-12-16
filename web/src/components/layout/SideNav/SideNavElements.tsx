@@ -5,7 +5,6 @@ import {
     faPeopleArrows,
     faSquarePollHorizontal,
     faTags,
-    faGlobe,
     faUserGear,
     faHouseUser,
     faMessagePen,
