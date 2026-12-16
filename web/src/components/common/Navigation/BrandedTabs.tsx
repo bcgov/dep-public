@@ -29,7 +29,7 @@ export const BrandedTabList = ({ styleVariant = 'admin', value, sx, ...props }: 
               }
             : {};
 
-    const listSx: SxProps<Theme> = [defaultSx, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])];
+    const listSx: SxProps<Theme> = [defaultSx, ...(Array.isArray(sx) ? sx : [sx])];
     const listProps = {
         ...(styleVariant === 'admin'
             ? {
@@ -142,19 +142,22 @@ export const BrandedTab = ({ label, children, styleVariant = 'admin', icon, sx, 
                 outlineColor: 'focus.inner',
             },
         },
-        ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
+        ...(Array.isArray(sx) ? sx : [sx]),
     ];
-    const tabIcon =
-        typeof icon === 'string' || React.isValidElement(icon) ? (
-            icon
-        ) : icon == null || typeof icon === 'boolean' ? undefined : (
-            <span>{icon}</span>
-        );
+    const getTabIcon = () => {
+        if (icon == null || typeof icon === 'boolean') {
+            return undefined;
+        }
+        if (typeof icon === 'string' || React.isValidElement(icon)) {
+            return icon;
+        }
+        return <span>{icon}</span>;
+    };
 
     const brandedProps = {
         'aria-label': props['aria-label'] ?? label,
         label: brandedLabel,
-        icon: tabIcon,
+        icon: getTabIcon(),
         sx: brandedSx,
         disableFocusRipple: props.disableFocusRipple ?? true,
     };
