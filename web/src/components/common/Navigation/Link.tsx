@@ -51,7 +51,7 @@ export const Link: React.FC<FocusableNavLinkProps> = ({ children, size = 'regula
             fontSize={fontSizes[size]}
             borderRadius="8px"
             sx={{
-                '&:focus-visible:not([type="button"])': {
+                '&:focus-visible:not([type="button"]):not([role="tab"])': {
                     outline: `2px solid ${colors.focus.regular.outer}`,
                     outlineOffset: '2px',
                     boxShadow: '0px 0px 0px 2px white',

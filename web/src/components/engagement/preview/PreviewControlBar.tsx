@@ -124,9 +124,7 @@ export const PreviewControlBar: React.FC<PreviewControlBarProps> = ({
                         </Grid>
                         <Grid container direction="column" alignContent="flex-end" size={12}>
                             {/* State Tabs */}
-                            <Box sx={{ display: 'flex', flex: 1, justifyContent: 'flex-end', alignSelf: 'flex-end' }}>
-                                <PreviewStateTabs selectedState={previewState} onStateChange={onStateChange} />
-                            </Box>
+                            <PreviewStateTabs selectedState={previewState} onStateChange={onStateChange} />
                         </Grid>
                     </Grid>
                 </Grid>

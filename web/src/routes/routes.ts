@@ -22,6 +22,13 @@ export const ROUTES = {
     // Admin routes
     ADMIN_ENGAGEMENT_PREVIEW: '/manage/engagements/:engagementId/preview/:languageCode',
     HOME: '/manage',
+    SETTINGS: '/manage/settings',
+    SETTINGS_TENANT_ADMIN: '/manage/settings/tenant-admin',
+    SETTINGS_HEADER_AND_FOOTER: '/manage/settings/header-and-footer',
+    SETTINGS_HOMEPAGE: '/manage/settings/homepage',
+    SETTINGS_SEARCH: '/manage/settings/search',
+    SETTINGS_METADATA: '/manage/settings/metadata',
+    SETTINGS_LANGUAGES: '/manage/settings/languages',
     SURVEYS: '/manage/surveys',
     SURVEY_CREATE: '/manage/surveys/create',
     SURVEY_BUILD: '/manage/surveys/:surveyId/build',
