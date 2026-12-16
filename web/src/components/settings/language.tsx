@@ -55,7 +55,7 @@ const LanguageAdminPanel = () => {
         setExistingTenantLanguages(tenantLanguages);
     }, [tenantLanguages]);
 
-    const handleLanguagesChange = async (newTenantLanguages: Language[]): Promise<void> => {
+    const handleLanguagesChange = (newTenantLanguages: Language[]): void => {
         setIsLoading(true);
         if (!tenantId) return;
         addOrRemoveLanguage(tenantId, newTenantLanguages, existingTenantLanguages)
@@ -82,7 +82,7 @@ const LanguageAdminPanel = () => {
 
     useEffect(() => {
         if (!tenantId) return;
-        fetchAndSortLanguages();
+        void fetchAndSortLanguages();
     }, []);
 
     return (
