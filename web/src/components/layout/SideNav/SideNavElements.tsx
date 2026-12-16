@@ -57,14 +57,6 @@ export const Routes: Route[] = [
         icon: faTags,
     },
     {
-        name: 'Languages',
-        path: getPath(ROUTES.LANGUAGES),
-        base: 'languages',
-        authenticated: true,
-        allowedRoles: [USER_ROLES.VIEW_LANGUAGES],
-        icon: faGlobe,
-    },
-    {
         name: 'User Admin',
         path: getPath(ROUTES.USER_MANAGEMENT),
         base: 'users',

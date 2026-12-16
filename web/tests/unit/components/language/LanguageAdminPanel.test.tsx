@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import LanguageAdminPanel, { addOrRemoveLanguage } from 'components/language';
+import LanguageAdminPanel, { addOrRemoveLanguage } from 'components/settings/language';
 import * as languageService from 'services/languageService';
 
 const mockLanguage = {
