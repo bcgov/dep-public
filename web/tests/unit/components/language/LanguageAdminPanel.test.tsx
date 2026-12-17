@@ -1,8 +1,9 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import LanguageAdminPanel, { addOrRemoveLanguage } from 'components/language';
+import LanguageAdminPanel, { addOrRemoveLanguage } from 'components/settings/language';
 import * as languageService from 'services/languageService';
+import { Language } from 'models/language';
 
 const mockLanguage = {
     id: 89,
@@ -29,6 +30,13 @@ jest.mock('react-redux', () => ({
     ...jest.requireActual('react-redux'),
     useDispatch: jest.fn(() => jest.fn()),
     useSelector: jest.fn(),
+}));
+
+const tenantLanguages: Language[] = [];
+
+jest.mock('react-router', () => ({
+    ...jest.requireActual('react-router'),
+    useLoaderData: jest.fn(() => ({ languages: tenantLanguages })),
 }));
 
 jest.mock('services/languageService', () => ({

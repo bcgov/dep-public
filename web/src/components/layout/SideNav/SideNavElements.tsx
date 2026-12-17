@@ -5,7 +5,6 @@ import {
     faPeopleArrows,
     faSquarePollHorizontal,
     faTags,
-    faGlobe,
     faUserGear,
     faHouseUser,
     faMessagePen,
@@ -55,14 +54,6 @@ export const Routes: Route[] = [
         authenticated: true,
         allowedRoles: [USER_ROLES.MANAGE_METADATA],
         icon: faTags,
-    },
-    {
-        name: 'Languages',
-        path: getPath(ROUTES.LANGUAGES),
-        base: 'languages',
-        authenticated: true,
-        allowedRoles: [USER_ROLES.VIEW_LANGUAGES],
-        icon: faGlobe,
     },
     {
         name: 'User Admin',
