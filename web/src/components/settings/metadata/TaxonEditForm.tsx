@@ -27,7 +27,7 @@ import { If, Then, Else } from 'react-if';
 import { TaxonTypes } from './TaxonTypes';
 import { TaxonType } from './types';
 import { isScopeEnabled } from './MetadataFilterTypes';
-import PresetValuesEditor from './presetFieldsEditor/PresetValuesEditor';
+import PresetValuesEditor from './PresetValuesEditor';
 import { useForm, SubmitHandler, Controller, FormProvider, UseFormReturn } from 'react-hook-form';
 import { openNotification } from 'services/notificationService/notificationSlice';
 import { Button } from 'components/common/Input/Button';

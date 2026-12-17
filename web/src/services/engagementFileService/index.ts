@@ -2,7 +2,7 @@ import http from 'apiManager/httpRequestHandler';
 import { EngagementFile } from 'models/engagementFile';
 import Endpoints from 'apiManager/endpoints';
 import { replaceUrl, replaceAllInURL } from 'helper';
-import { MetadataFilter } from 'components/metadataManagement/types';
+import { MetadataFilter } from 'components/settings/metadata/types';
 
 export const getEngagementFiles = async (
     engagementId: number,

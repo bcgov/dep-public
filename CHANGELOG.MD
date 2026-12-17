@@ -1,5 +1,8 @@
 ## December 16, 2026
 
+- **Chore** Moved metadata management to the Settings section [🎟️ DEP-450](https://citz-gdx.atlassian.net/browse/DEP-450)
+  - Updated imports and paths to reflect the new location in the Settings section and removed old sidenav entry
+
 - **Chore** Moved language management to the Settings section [🎟️ DEP-451](https://citz-gdx.atlassian.net/browse/DEP-451)
   - Updated paths and imports to reflect the new location in the Settings section and removed old sidenav entry
   - Updated loader usage to remove a duplicated request for tenant languages

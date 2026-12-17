@@ -1,4 +1,4 @@
-import { MetadataFilter } from 'components/metadataManagement/types';
+import { MetadataFilter } from 'components/settings/metadata/types';
 import { Engagement, MetadataTaxon } from 'models/engagement';
 import { getEngagementSearchCounts, getPublicEngagementSearch } from 'services/engagementService';
 import { getMetadataFilters, getMetadataTaxa } from 'services/engagementMetadataService';

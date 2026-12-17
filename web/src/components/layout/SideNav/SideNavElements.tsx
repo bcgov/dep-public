@@ -48,14 +48,6 @@ export const Routes: Route[] = [
         icon: faCog,
     },
     {
-        name: 'Metadata',
-        path: getPath(ROUTES.METADATA_MANAGEMENT),
-        base: getPath(ROUTES.METADATA_MANAGEMENT),
-        authenticated: true,
-        allowedRoles: [USER_ROLES.MANAGE_METADATA],
-        icon: faTags,
-    },
-    {
         name: 'User Admin',
         path: getPath(ROUTES.USER_MANAGEMENT),
         base: 'users',

@@ -1,6 +1,6 @@
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import { SxProps } from '@mui/material';
-import { MetadataFilter } from 'components/metadataManagement/types';
+import { MetadataFilter } from 'components/settings/metadata/types';
 import { EngagementDisplayStatus } from 'constants/engagementStatus';
 import { ReactNode } from 'react';
 
