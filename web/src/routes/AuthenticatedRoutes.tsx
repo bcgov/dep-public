@@ -342,6 +342,36 @@ const AuthenticatedRoutes = resolveLazyRouteTree(
                 />
             </LazyRoute>
             <LazyRoute
+                id="settings"
+                path="settings"
+                ComponentLazy={() => import('components/settings')}
+                handle={{ crumb: () => ({ name: 'Settings' }) }}
+            >
+                <LazyRoute
+                    ComponentLazy={() => import('routes/AuthGateRoute')}
+                    handle={{ allowedRoles: [USER_ROLES.CREATE_ADMIN_USER] }}
+                >
+                    <LazyRoute index ComponentLazy={() => import('components/settings/redirect')} />
+                    <LazyRoute
+                        ComponentLazy={() => import('routes/AuthGateRoute')}
+                        handle={{ allowedRoles: [USER_ROLES.SUPER_ADMIN] }}
+                    >
+                        <LazyRoute
+                            path="tenant-admin"
+                            ComponentLazy={() => import('components/settings/tenantAdmin')}
+                        />
+                    </LazyRoute>
+                    <LazyRoute
+                        path="header-and-footer"
+                        ComponentLazy={() => import('components/settings/headerAndFooter')}
+                    />
+                    <LazyRoute path="homepage" ComponentLazy={() => import('components/settings/homepage')} />
+                    <LazyRoute path="search" ComponentLazy={() => import('components/settings/search')} />
+                    <LazyRoute path="metadata" ComponentLazy={() => import('components/settings/metadata')} />
+                    <LazyRoute path="languages" ComponentLazy={() => import('components/settings/languages')} />
+                </LazyRoute>
+            </LazyRoute>
+            <LazyRoute
                 path="metadata"
                 ComponentLazy={() => import('components/metadataManagement')}
                 handle={{ crumb: () => ({ name: 'Metadata Management' }) }}

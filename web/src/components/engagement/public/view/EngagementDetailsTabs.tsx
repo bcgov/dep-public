@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Tab, Grid2 as Grid, useMediaQuery, Theme } from '@mui/material';
-import { TabContext, TabList, TabPanel } from '@mui/lab';
+import { Grid2 as Grid, useMediaQuery, Theme } from '@mui/material';
+import { TabContext, TabPanel } from '@mui/lab';
 import { getEditorStateFromRaw, getRawFromEditorState } from 'components/common/RichTextEditor/utils';
-import { BodyText, Heading2 } from 'components/common/Typography';
-import { colors } from 'components/common';
+import { Heading2 } from 'components/common/Typography';
+import { BrandedTab, BrandedTabList } from 'components/common/Navigation/BrandedTabs';
 import { RichTextArea } from 'components/common/Input/RichTextArea';
 import { EngagementViewSections } from '.';
 import { EngagementDetailsTab } from 'models/engagementDetailsTab';
@@ -103,15 +103,14 @@ export const EngagementDetailsTabs = () => {
                 <Grid container margin="0 auto" width={Layout.width.default} maxWidth="100%">
                     {displayTabs.length > 0 && (
                         <TabContext value={selectedTab}>
-                            <TabList
+                            <BrandedTabList
+                                styleVariant="public"
                                 onChange={(_, value) => setSelectedTab(value)}
-                                orientation="horizontal"
                                 variant="scrollable"
                                 scrollButtons="auto"
                                 selectionFollowsFocus
                                 sx={{
                                     mt: { xs: 0, md: '-1.875rem' },
-                                    overflow: 'hidden',
                                     display: 'flex',
                                     mb: '2rem',
                                     ml: `-${Layout.padding.default}`,
@@ -122,37 +121,16 @@ export const EngagementDetailsTabs = () => {
                                 }}
                             >
                                 {displayTabs.map((tab, key) => (
-                                    <Tab
-                                        sx={{
-                                            minWidth: '8.5rem',
-                                            margin: '0.25rem 2rem',
-                                            color: colors.type.regular.primary,
-                                            background: 'transparent',
-                                            fontSize: '14px',
-                                            fontWeight: 'normal',
-                                            '&.Mui-selected': {
-                                                fontWeight: 'bold',
-                                                '& .tab-label': {
-                                                    visibility: 'hidden',
-                                                },
-                                                '::before': {
-                                                    content: `"${tab.label}"`,
-                                                    position: 'absolute',
-                                                },
-                                            },
-                                        }}
+                                    <BrandedTab
+                                        styleVariant="public"
                                         key={tab.id}
-                                        label={
-                                            <BodyText size="small" className="tab-label">
-                                                {tab.label || `Tab ${key + 1} Label`}
-                                            </BodyText>
-                                        }
+                                        label={tab.label || `Tab ${key + 1} Label`}
                                         aria-label={tab.label || `Tab ${key + 1} Label`}
                                         value={String(key)}
                                         disableRipple
                                     />
                                 ))}
-                            </TabList>
+                            </BrandedTabList>
                             {displayTabs.map((tab, key) => (
                                 <TabPanel
                                     key={tab.id}

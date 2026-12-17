@@ -1,7 +1,8 @@
-import { Box, FormControlLabel, Grid2 as Grid, IconButton, Modal, Radio, RadioGroup, Tab } from '@mui/material';
+import { FormControlLabel, Grid2 as Grid, IconButton, Modal, Radio, RadioGroup } from '@mui/material';
 import { BodyText, ErrorMessage } from 'components/common/Typography';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { TabContext, TabList, TabPanel } from '@mui/lab';
+import { TabContext, TabPanel } from '@mui/lab';
+import { BrandedTab, BrandedTabList } from 'components/common/Navigation/BrandedTabs';
 import { AuthoringFormContainer, AuthoringFormSection } from './AuthoringFormLayout';
 import { Heading3 } from 'components/common/Typography/Headings';
 import { useLoaderData, useOutletContext, useParams } from 'react-router';
@@ -14,7 +15,7 @@ import { EditorState } from 'draft-js';
 import WidgetPicker from '../widgets';
 import { WidgetLocation } from 'models/widget';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faXmark } from '@fortawesome/pro-light-svg-icons';
+import { faPlus, faXmark } from '@fortawesome/pro-light-svg-icons';
 import ConfirmModal from 'components/common/Modals/ConfirmModal';
 import { AuthoringLoaderData } from './authoringLoader';
 import { defaultValuesObject, EngagementUpdateData } from './AuthoringContext';
@@ -421,68 +422,9 @@ const AuthoringDetails = () => {
 
     const tabListStyles = {
         display: tabsEnabled ? 'flex' : 'none',
-        borderBottom: '1px solid',
-        borderColor: 'primary.main',
+        maxWidth: '100%',
         '& .MuiTabs-flexContainer': {
-            rowGap: '0.5rem',
-            flexWrap: 'wrap', // For 7-10 tabs, a second line of tabs is required.
-            marginBottom: '-12px',
-        },
-        '&:focus-visible': {
-            outline: `2px solid`,
-            outlineColor: 'focus.inner',
-            border: '4px solid',
-            borderColor: 'focus.outer',
-            padding: '0px 20px 0px 14px',
-        },
-    };
-
-    const tabStyles = {
-        display: 'flex',
-        flexWrap: 'nowrap',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '48px',
-        padding: '4px 18px 2px 18px',
-        fontSize: '14px',
-        borderRadius: '0px 16px 0px 0px',
-        borderBottom: '2px solid',
-        borderBottomColor: 'gray.60',
-        boxShadow:
-            '0px 1px 5px 0px rgba(0, 0, 0, 0.12), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 3px 1px -2px rgba(0, 0, 0, 0.20)',
-        color: 'text.secondary',
-        fontWeight: 'normal',
-        outlineOffset: '-4px',
-        '&:focus-visible': {
-            outline: `2px solid`,
-            outlineColor: 'focus.inner',
-            border: '4px solid',
-            borderColor: 'focus.outer',
-            padding: '0px 20px 0px 14px',
-        },
-    };
-
-    const addTabButtonStyles = {
-        border: 'none',
-        borderRadius: '0px 16px 0px 0px',
-        background: 'transparent',
-        fontWeight: 'normal',
-        fontSize: '0.875rem',
-        padding: '0',
-        mb: '0.75rem',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        width: '90px',
-        color: colors.button.default.shade,
-        cursor: 'pointer',
-        minWidth: '120px',
-        '&:focus-visible': {
-            outline: `2px solid`,
-            outlineColor: 'focus.inner',
-            border: '2px solid',
-            borderColor: 'focus.outer',
-            padding: '0px 20px 0px 14px',
+            borderBottomColor: 'primary.main',
         },
     };
 
@@ -495,14 +437,6 @@ const AuthoringDetails = () => {
 
     const labelSectionStyles: React.CSSProperties = {
         display: tabsEnabled ? 'flex' : 'none',
-    };
-
-    const closeTabXContainer = {
-        display: 'flex',
-        flexDirection: 'row',
-        flexWrap: 'nowrap',
-        alignItems: 'center',
-        justifyContent: 'center',
     };
 
     const iconButtonStyles = {
@@ -643,7 +577,7 @@ const AuthoringDetails = () => {
                             />
                         )}
                         {/* Tabs and form */}
-                        <TabList
+                        <BrandedTabList
                             id="details-tab-list"
                             sx={tabListStyles}
                             selectionFollowsFocus
@@ -659,51 +593,19 @@ const AuthoringDetails = () => {
                                 const displayLabel = hasLabel ? value.label : 'Add tab title';
 
                                 return (
-                                    <Tab
-                                        component="button"
+                                    <BrandedTab
                                         aria-label={`${displayLabel} is selected. Press the delete key to remove.`}
                                         key={value.tempId}
                                         value={String(key)}
+                                        label={displayLabel}
                                         onKeyDown={(event) => {
                                             void tabKeyDown(event, 'tab', key);
                                         }}
                                         disableFocusRipple
                                         ref={currentTab === String(key) ? selectedTabRef : null}
-                                        // Add an X when appropriate: not on first tab, only if there are 3 or more tabs.
-                                        label={
-                                            <Box sx={closeTabXContainer}>
-                                                <span style={{ fontStyle: hasLabel ? 'normal' : 'italic' }}>
-                                                    {displayLabel}
-                                                </span>
-                                                {key !== 0 && authoringDetailsTabs.length > 2 ? (
-                                                    <IconButton
-                                                        component="span"
-                                                        focusVisibleClassName="activated-x"
-                                                        sx={iconButtonStyles}
-                                                        disableRipple
-                                                        tabIndex={currentTab === String(key) ? 0 : -1}
-                                                        size="small"
-                                                        edge="end"
-                                                        aria-label={`Remove tab: ${displayLabel}.`}
-                                                        onClick={(event) => {
-                                                            event.stopPropagation();
-                                                            removeTab(event, key);
-                                                        }}
-                                                        onKeyDown={(event) => {
-                                                            void tabKeyDown(event, 'tabx', key);
-                                                        }}
-                                                    >
-                                                        <FontAwesomeIcon
-                                                            style={{ ...fontAwesomeXStyles }}
-                                                            icon={faXmark}
-                                                        />
-                                                    </IconButton>
-                                                ) : null}
-                                            </Box>
-                                        }
                                         // Colour the tab labels red if they contain errors so the user sees them from another tab.
                                         sx={{
-                                            ...tabStyles,
+                                            fontStyle: hasLabel ? 'normal' : 'italic',
                                             backgroundColor: errors.details_tabs?.[key]
                                                 ? colors.button.error.tint
                                                 : 'gray.10',
@@ -711,30 +613,55 @@ const AuthoringDetails = () => {
                                                 backgroundColor: errors.details_tabs?.[key]
                                                     ? colors.button.error.shade
                                                     : 'primary.main',
-                                                borderColor: 'primary.main',
-                                                color: 'white',
-                                                fontWeight: 'bold',
                                             },
                                         }}
-                                    ></Tab>
+                                    >
+                                        {key !== 0 && authoringDetailsTabs.length > 2 ? (
+                                            <IconButton
+                                                component="span"
+                                                focusVisibleClassName="activated-x"
+                                                sx={iconButtonStyles}
+                                                disableRipple
+                                                tabIndex={currentTab === String(key) ? 0 : -1}
+                                                size="small"
+                                                edge="end"
+                                                aria-label={`Remove tab: ${displayLabel}.`}
+                                                onClick={(event) => {
+                                                    event.stopPropagation();
+                                                    removeTab(event, key);
+                                                }}
+                                                onKeyDown={(event) => {
+                                                    void tabKeyDown(event, 'tabx', key);
+                                                }}
+                                            >
+                                                <FontAwesomeIcon style={{ ...fontAwesomeXStyles }} icon={faXmark} />
+                                            </IconButton>
+                                        ) : null}
+                                    </BrandedTab>
                                 );
                             })}
 
-                            <Tab
-                                value="add"
-                                label="+ Add Tab"
+                            <BrandedTab
                                 aria-label="Add a new tab."
+                                value="add"
+                                label="Add Tab"
+                                icon={<FontAwesomeIcon icon={faPlus} />}
+                                iconPosition="start"
                                 disabled={authoringDetailsTabs.length > 9}
-                                disableRipple
-                                sx={{ ...addTabButtonStyles }}
-                                onClick={() => {
-                                    void addTab();
+                                disableFocusRipple
+                                sx={{
+                                    background: 'transparent',
+                                    color: 'primary.main',
+                                    minHeight: '48px',
+                                    boxShadow: 0,
+                                    '& .tab-label-container span': { color: 'inherit' },
                                 }}
+                                onClick={addTab}
                                 onKeyDown={(event) => {
                                     void tabKeyDown(event, 'add');
                                 }}
                             />
-                        </TabList>
+                        </BrandedTabList>
                     </AuthoringFormContainer>
 
                     {/* Tab contents */}
