@@ -2,7 +2,7 @@ import { getPublicEngagementSearch, getEngagementSearchCounts } from 'services/e
 import { Engagement } from 'models/engagement';
 import { getMetadataFilters } from 'services/engagementMetadataService';
 import { Page } from 'services/type';
-import { MetadataFilter } from 'components/metadataManagement/types';
+import { MetadataFilter } from 'components/settings/metadata/types';
 
 export type EngagementSearchLoaderData = {
     q?: string;

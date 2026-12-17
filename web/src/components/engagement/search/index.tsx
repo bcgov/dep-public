@@ -31,7 +31,7 @@ import {
     metadataParamValues,
     metadataCountKey,
 } from './engagementSearchLoader';
-import { MetadataFilter } from 'components/metadataManagement/types';
+import { MetadataFilter } from 'components/settings/metadata/types';
 import EngagementTile from 'engagements/EngagementTile';
 import { ContentTag } from './ContentTag';
 import { EngagementSearchFilterContext, useEngagementSearchFilterContext } from './EngagementSearchFilterContext';
