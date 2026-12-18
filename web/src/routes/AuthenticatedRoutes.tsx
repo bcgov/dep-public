@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate, Route } from 'react-router';
+import { Navigate, Route, Outlet } from 'react-router';
 
 import { USER_ROLES } from 'services/userService/constants';
 import LazyRoute, { resolveLazyRouteTree } from './LazyRoute';
@@ -354,12 +354,46 @@ const AuthenticatedRoutes = resolveLazyRouteTree(
                     <LazyRoute index ComponentLazy={() => import('components/settings/redirect')} />
                     <LazyRoute
                         ComponentLazy={() => import('routes/AuthGateRoute')}
-                        handle={{ allowedRoles: [USER_ROLES.SUPER_ADMIN] }}
+                        id="tenant-admin"
+                        path="tenant-admin"
+                        loaderLazy={() =>
+                            import('components/settings/tenantAdmin/tenantLoader').then((m) => m.allTenantsLoader)
+                        }
+                        ErrorBoundaryLazy={() => import('routes/NotFound')}
+                        handle={{ crumb: () => ({ name: 'Tenant admin' }), allowedRoles: [USER_ROLES.SUPER_ADMIN] }}
                     >
+                        <LazyRoute index ComponentLazy={() => import('components/settings/tenantAdmin/Listing')} />
                         <LazyRoute
-                            path="tenant-admin"
-                            ComponentLazy={() => import('components/settings/tenantAdmin')}
+                            path="create"
+                            ComponentLazy={() => import('components/settings/tenantAdmin/Create')}
+                            handle={{ crumb: () => ({ name: 'Create tenant' }) }}
                         />
+                        <LazyRoute
+                            id="tenant"
+                            path=":tenantShortName"
+                            loaderLazy={() => import('components/settings/tenantAdmin/tenantLoader')}
+                            ErrorBoundaryLazy={() => import('routes/NotFound')}
+                            handle={{
+                                crumb: (data: { tenant: Promise<{ name: string; short_name: string }> }) =>
+                                    data.tenant.then((t) => {
+                                        const routeArgs = { tenantShortName: t.short_name };
+                                        return {
+                                            link: getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, routeArgs),
+                                            name: t.name,
+                                        };
+                                    }),
+                            }}
+                            shouldRevalidate={({ currentParams, nextParams }) =>
+                                currentParams.tenantShortName !== nextParams.tenantShortName
+                            }
+                        >
+                            <LazyRoute index ComponentLazy={() => import('components/settings/tenantAdmin/Detail')} />
+                            <LazyRoute
+                                path="edit"
+                                ComponentLazy={() => import('components/settings/tenantAdmin/Edit')}
+                                handle={{ crumb: () => ({ name: 'Edit' }) }}
+                            />
+                        </LazyRoute>
                     </LazyRoute>
                     <LazyRoute
                         path="header-and-footer"
@@ -377,46 +411,6 @@ const AuthenticatedRoutes = resolveLazyRouteTree(
                         loaderLazy={() => import('engagements/admin/config/LanguageLoader')}
                         ComponentLazy={() => import('components/settings/language')}
                         handle={{ crumb: () => ({ name: 'Languages' }) }}
-                    />
-                </LazyRoute>
-            </LazyRoute>
-            <LazyRoute
-                id="tenant-admin"
-                path="tenantadmin"
-                loaderLazy={() => import('components/tenantManagement/tenantLoader').then((m) => m.allTenantsLoader)}
-                ErrorBoundaryLazy={() => import('routes/NotFound')}
-                handle={{ crumb: () => ({ name: 'Tenant Admin' }) }}
-            >
-                <LazyRoute index ComponentLazy={() => import('components/tenantManagement/Listing')} />
-                <LazyRoute
-                    path="create"
-                    ComponentLazy={() => import('components/tenantManagement/Create')}
-                    handle={{ crumb: () => ({ name: 'Create Tenant Instance' }) }}
-                />
-                <LazyRoute
-                    id="tenant"
-                    path=":tenantShortName"
-                    loaderLazy={() => import('components/tenantManagement/tenantLoader')}
-                    ErrorBoundaryLazy={() => import('routes/NotFound')}
-                    handle={{
-                        crumb: (data: { tenant: Promise<{ name: string; short_name: string }> }) =>
-                            data.tenant.then((tenant) => ({
-                                link: getPath(ROUTES.TENANT_ADMIN_DETAIL, {
-                                    tenantShortName: tenant.short_name,
-                                }),
-                                name: tenant.name,
-                            })),
-                    }}
-                    shouldRevalidate={({ currentParams, nextParams }) => {
-                        return currentParams.tenantShortName !== nextParams.tenantShortName;
-                    }}
-                >
-                    <LazyRoute index element={<Navigate to="detail" />} />
-                    <LazyRoute path="detail" ComponentLazy={() => import('components/tenantManagement/Detail')} />
-                    <LazyRoute
-                        path="edit"
-                        ComponentLazy={() => import('components/tenantManagement/Edit')}
-                        handle={{ crumb: () => ({ name: 'Edit' }) }}
                     />
                 </LazyRoute>
             </LazyRoute>

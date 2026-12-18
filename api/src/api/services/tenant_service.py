@@ -95,7 +95,7 @@ class TenantService:
         authorization.check_auth(one_of_roles=one_of_roles)
         tenant = TenantModel.find_by_short_name(tenant_id)
         if not tenant:
-            raise ValueError(NOT_FOUND_MSG, cls, tenant_id)
+            raise KeyError(NOT_FOUND_MSG, cls, tenant_id)
         try:
             tenant.delete()
         except SQLAlchemyError as e:

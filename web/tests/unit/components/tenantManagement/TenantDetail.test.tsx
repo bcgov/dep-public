@@ -3,7 +3,7 @@ import { render, waitFor, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import * as reactRouter from 'react-router';
 import * as tenantService from 'services/tenantService';
-import TenantDetail from '../../../../src/components/tenantManagement/Detail';
+import TenantDetail from 'components/settings/tenantAdmin/Detail';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { USER_ROLES } from 'services/userService/constants';
 import { openNotificationModal } from 'services/notificationModalService/notificationModalSlice';

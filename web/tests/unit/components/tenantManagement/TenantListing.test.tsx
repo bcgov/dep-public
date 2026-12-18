@@ -2,7 +2,7 @@ import React, { ReactNode } from 'react';
 import { render, waitFor, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { setupEnv } from '../setEnvVars';
-import TenantListingPage from '../../../../src/components/tenantManagement/Listing';
+import TenantListingPage from 'components/settings/tenantAdmin/Listing';
 import { USER_ROLES } from 'services/userService/constants';
 
 const mockTenantOne = {

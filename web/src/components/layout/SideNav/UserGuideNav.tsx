@@ -69,11 +69,11 @@ const UserGuideNav = () => {
         })]: `${HELP_URL}/posts/report/`,
         [getPath(ROUTES.USER_MANAGEMENT)]: `${HELP_URL}/posts/user-management/`,
         [getPath(ROUTES.USER_DETAILS, { userId: SAMPLE_IDS.userId })]: `${HELP_URL}/posts/user-details/`,
-        [getPath(ROUTES.TENANT_ADMIN)]: `${HELP_URL}/posts/tenant-admin/`,
-        [getPath(ROUTES.TENANT_ADMIN_CREATE)]: `${HELP_URL}/posts/tenant-admin/#create-tenant`,
-        [getPath(ROUTES.TENANT_ADMIN_DETAIL, { tenantShortName: SAMPLE_IDS.tenantShortName })]:
+        [getPath(ROUTES.SETTINGS_TENANT_ADMIN)]: `${HELP_URL}/posts/tenant-admin/`,
+        [getPath(ROUTES.SETTINGS_TENANT_ADMIN_CREATE)]: `${HELP_URL}/posts/tenant-admin/#create-tenant`,
+        [getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, { tenantShortName: SAMPLE_IDS.tenantShortName })]:
             `${HELP_URL}/posts/tenant-admin/#view-tenant-details`,
-        [getPath(ROUTES.TENANT_ADMIN_EDIT, { tenantShortName: SAMPLE_IDS.tenantShortName })]:
+        [getPath(ROUTES.SETTINGS_TENANT_ADMIN_EDIT, { tenantShortName: SAMPLE_IDS.tenantShortName })]:
             `${HELP_URL}/posts/tenant-details/#edit-tenant`,
     };
 

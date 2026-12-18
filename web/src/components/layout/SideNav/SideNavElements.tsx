@@ -5,7 +5,6 @@ import {
     faPeopleArrows,
     faSquarePollHorizontal,
     faUserGear,
-    faHouseUser,
     faMessagePen,
     faCog,
 } from '@fortawesome/pro-regular-svg-icons';
@@ -53,14 +52,6 @@ export const Routes: Route[] = [
         authenticated: true,
         allowedRoles: [USER_ROLES.VIEW_USERS],
         icon: faUserGear,
-    },
-    {
-        name: 'Tenant Admin',
-        path: getPath(ROUTES.TENANT_ADMIN),
-        base: 'tenantadmin',
-        authenticated: true,
-        allowedRoles: [USER_ROLES.SUPER_ADMIN],
-        icon: faHouseUser,
     },
     {
         name: 'Site Feedback',

@@ -107,7 +107,7 @@ class MetadataTaxon(BaseModel):
     tenant_id = db.Column(db.Integer,
                           db.ForeignKey('tenant.id', ondelete='CASCADE'),
                           nullable=False, index=True)
-    tenant = relationship('Tenant', backref='metadata_taxa')
+    tenant = relationship('Tenant', backref=db.backref('metadata_taxa', passive_deletes='all'))
     name = db.Column(db.String(64), nullable=True)
     is_required = db.Column(db.Boolean, nullable=False, default=False)
     description = db.Column(db.String(256), nullable=True)

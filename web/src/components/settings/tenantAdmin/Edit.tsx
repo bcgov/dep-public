@@ -6,7 +6,7 @@ import { TenantForm } from './TenantForm';
 import { updateTenant } from 'services/tenantService';
 import { SubmitHandler } from 'react-hook-form';
 import { Tenant } from 'models/tenant';
-import { useAppDispatch } from 'hooks';
+import { useAppDispatch, useAppSelector } from 'hooks';
 import { openNotification } from 'services/notificationService/notificationSlice';
 import { useRouteLoaderData, useNavigate, Await, useRevalidator } from 'react-router';
 import { ROUTES, getPath } from 'routes/routes';
@@ -16,6 +16,7 @@ const TenantEditPage = () => {
     const navigate = useNavigate();
     const revalidator = useRevalidator();
     const loaderData = useRouteLoaderData('tenant');
+    const currentTenant = useAppSelector((state) => state.tenant);
 
     return (
         <Grid container>
@@ -37,18 +38,23 @@ const TenantEditPage = () => {
             >
                 <Await resolve={loaderData.tenant}>
                     {(resolvedTenant) => {
-                        const shortName = resolvedTenant?.short_name;
+                        const savedShortName = resolvedTenant?.short_name;
                         const onCancel = () => {
-                            navigate(getPath(ROUTES.TENANT_ADMIN_DETAIL, { tenantShortName: shortName }));
+                            navigate(getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, { tenantShortName: savedShortName }));
                         };
-                        const onSubmit: SubmitHandler<Tenant> = async (data) => {
+                        const onSubmit: SubmitHandler<Tenant> = async (form) => {
                             try {
-                                await updateTenant(data, shortName);
+                                await updateTenant(form, savedShortName);
                                 dispatch(
                                     openNotification({ text: 'Tenant updated successfully!', severity: 'success' }),
                                 );
                                 revalidator.revalidate();
-                                navigate(getPath(ROUTES.TENANT_ADMIN_DETAIL, { tenantShortName: shortName }));
+                                // If we are editing the current tenant, we need to change the base URL for the whole app
+                                if(form.short_name !== savedShortName && currentTenant?.short_name == savedShortName) {
+                                    window.location.href = `/${form.short_name}${getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, { tenantShortName: form.short_name })}`
+                                }
+                                // Otherwise, just navigate to the tenant detail page at the new short name
+                                navigate(getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, { tenantShortName: form.short_name }));
                             } catch (error) {
                                 dispatch(
                                     openNotification({ text: 'Unknown error while saving tenant', severity: 'error' }),

@@ -120,7 +120,7 @@ def test_delete_tenant_not_found(session):
     """Test deleting a tenant that does not exist."""
     with patch.object(authorization, 'check_auth', return_value=True):
         with patch.object(TenantModel, 'find_by_id', return_value=None):
-            with pytest.raises(ValueError):
+            with pytest.raises(KeyError):
                 TenantService.delete('1')
 
 
