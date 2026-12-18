@@ -22,6 +22,7 @@ from unittest.mock import patch
 
 import pytest
 
+from api.models.engagement_metadata import EngagementMetadata, MetadataTaxon
 from api.models.tenant import Tenant
 from api.services.metadata_taxon_service import MetadataTaxonService
 from api.services.tenant_service import TenantService
@@ -116,10 +117,19 @@ def test_patch_tenant(client, jwt, session, tenant_info, setup_super_admin_user_
 
 @pytest.mark.parametrize('tenant_info', [TestTenantInfo.tenant1])
 def test_delete_tenant(client, jwt, session, tenant_info, setup_super_admin_user_and_claims):
-    """Assert that a tenant can be deleted."""
+    """Assert that deleting a tenant also deletes its default taxa and their entries."""
     _, claims = setup_super_admin_user_and_claims
     headers = factory_auth_header(jwt=jwt, claims=claims)
     tenant = factory_tenant_model(tenant_info)
+    tenant_id = tenant.id
+    MetadataTaxonService.create_default_taxa_for_tenant(tenant_id)
+    taxon_ids = [taxon.id for taxon in MetadataTaxon.query.filter_by(tenant_id=tenant_id).all()]
+    entry = EngagementMetadata(taxon_id=taxon_ids[0], value='Example')
+    entry.save()
+    entry_id = entry.id
 
     rv = client.delete(f'/api/tenants/{tenant.short_name}', headers=headers, content_type=ContentType.JSON.value)
     assert rv.status_code == HTTPStatus.OK
+    assert Tenant.find_by_id(tenant_id) is None
+    assert MetadataTaxon.query.filter(MetadataTaxon.id.in_(taxon_ids)).count() == 0
+    assert EngagementMetadata.query.filter_by(id=entry_id).count() == 0

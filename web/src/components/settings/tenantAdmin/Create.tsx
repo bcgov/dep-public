@@ -21,7 +21,7 @@ const TenantCreationPage = () => {
             await createTenant(data);
             dispatch(openNotification({ text: 'Tenant created successfully!', severity: 'success' }));
             revalidator.revalidate();
-            navigate(getPath(ROUTES.TENANT_ADMIN));
+            navigate(getPath(ROUTES.SETTINGS_TENANT_ADMIN));
         } catch (error) {
             dispatch(openNotification({ text: 'Unknown error while creating tenant', severity: 'error' }));
             console.error(error);
@@ -29,13 +29,13 @@ const TenantCreationPage = () => {
     };
 
     const onCancel = () => {
-        navigate(getPath(ROUTES.TENANT_ADMIN));
+        navigate(getPath(ROUTES.SETTINGS_TENANT_ADMIN));
     };
 
     return (
         <Grid container>
             <Grid size={12}>
-                <Heading1 mt={0}>Create Tenant Instance</Heading1>
+                <Heading1 mt={0}>Create tenant</Heading1>
             </Grid>
             <Grid container spacing={0} direction="column" mb="0.5em" size={12}>
                 <Grid size={12}>
@@ -47,7 +47,7 @@ const TenantCreationPage = () => {
                     <BodyText size="small">* Required fields</BodyText>
                 </Grid>
             </Grid>
-            <TenantForm onSubmit={onSubmit} submitText="Create Instance" onCancel={onCancel} />
+            <TenantForm onSubmit={onSubmit} submitText="Create tenant" onCancel={onCancel} />
         </Grid>
     );
 };

@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import * as tenantService from 'services/tenantService';
 import * as reactRouter from 'react-router';
-import TenantCreationPage from 'components/tenantManagement/Create';
+import TenantCreationPage from 'components/settings/tenantAdmin/Create';
 import { USER_ROLES } from 'services/userService/constants';
 import { createMemoryRouter, useRouteLoaderData, RouterProvider } from 'react-router';
 
@@ -150,11 +150,11 @@ describe('Tenant Creation Page tests', () => {
         user = userEvent.setup();
         jest.spyOn(reactRouter, 'useNavigate').mockReturnValue(navigate);
         renderResult = render(<RouterProvider router={router} />);
-        await screen.findByText('Create Tenant Instance');
+        await screen.findByText('Create tenant');
     });
 
     test('Tenant creation page is rendered', async () => {
-        expect(screen.getByText('Create Tenant Instance')).toBeVisible();
+        expect(screen.getByText('Create tenant')).toBeVisible();
         expect(screen.getByText('Tenant Details')).toBeVisible();
         expect(screen.getByText('* Required fields')).toBeVisible();
 

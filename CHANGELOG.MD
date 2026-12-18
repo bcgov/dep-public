@@ -1,3 +1,9 @@
+## December 17, 2026
+
+- **Chore** Moved tenant admin to the Settings section [🎟️ DEP-447](https://citz-gdx.atlassian.net/browse/DEP-447)
+  - Updated imports and paths to reflect the new location in the Settings section and removed old sidenav entry
+  - Updated language to match Figma designs
+
 ## December 16, 2026
 
 - **Chore** Moved metadata management to the Settings section [🎟️ DEP-450](https://citz-gdx.atlassian.net/browse/DEP-450)

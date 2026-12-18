@@ -3,7 +3,7 @@ import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Box, Grid2 as Grid, Skeleton } from '@mui/material';
 import { Button } from 'components/common/Input/Button';
-import { Heading1, Heading2, BodyText } from 'components/common/Typography/';
+import { Heading2, Heading3, BodyText } from 'components/common/Typography/';
 import {
     Table,
     TableBody,
@@ -27,25 +27,25 @@ const TenantListingPage = () => {
     return (
         <Grid container>
             <Grid size={12}>
-                <Heading1 mt={0}>Tenant Admin</Heading1>
+                <Heading2 decorated mt={0}>Tenant Admin</Heading2>
             </Grid>
             <Grid container direction="row" mb="0.5em" alignItems="flex-start" size={12}>
                 <Grid size={{ xs: 12, sm: 'grow' }}>
-                    <Heading2 decorated>
+                    <Heading3>
                         Tenant Instances{' '}
                         <Suspense>
                             <Await resolve={loaderData.tenants}>
                                 {(resolvedTenants) => <span>({resolvedTenants.length})</span>}
                             </Await>
                         </Suspense>
-                    </Heading2>
+                    </Heading3>
                 </Grid>
                 <Grid size="auto">
                     <Button
                         LinkComponent={RouterLinkRenderer}
                         variant="primary"
                         icon={circlePlusIcon}
-                        href={getPath(ROUTES.TENANT_ADMIN_CREATE)}
+                        href={getPath(ROUTES.SETTINGS_TENANT_ADMIN_CREATE)}
                     >
                         Add Tenant
                     </Button>
@@ -92,7 +92,7 @@ const TenantListingPage = () => {
                                                 <TableRow
                                                     onClick={() => {
                                                         navigate(
-                                                            getPath(ROUTES.TENANT_ADMIN_DETAIL, {
+                                                            getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, {
                                                                 tenantShortName: tenant.short_name,
                                                             }),
                                                         );
@@ -101,7 +101,7 @@ const TenantListingPage = () => {
                                                         if (event.key === 'Enter' || event.key === ' ') {
                                                             event.preventDefault();
                                                             navigate(
-                                                                getPath(ROUTES.TENANT_ADMIN_DETAIL, {
+                                                                getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, {
                                                                     tenantShortName: tenant.short_name,
                                                                 }),
                                                             );

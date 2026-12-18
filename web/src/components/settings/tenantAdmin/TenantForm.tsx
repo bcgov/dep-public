@@ -222,6 +222,7 @@ export const TenantForm = ({
                                     <TextField
                                         {...field}
                                         required
+                                        maxLength={10}
                                         error={errors.short_name?.message}
                                         title="Tenant Short Name (URL)"
                                         instructions="Must be unique. Letters, underscores and dashes only are permitted."

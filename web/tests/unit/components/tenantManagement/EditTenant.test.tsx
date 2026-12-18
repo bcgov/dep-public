@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import * as reactRouter from 'react-router';
 import * as tenantService from 'services/tenantService';
-import TenantEditPage from 'components/tenantManagement/Edit';
+import TenantEditPage from 'components/settings/tenantAdmin/Edit';
 import { USER_ROLES } from 'services/userService/constants';
 
 const navigate = jest.fn();

@@ -34,7 +34,7 @@ const TenantDetail = () => {
                 }),
             );
             revalidator.revalidate();
-            navigate(getPath(ROUTES.TENANT_ADMIN));
+            navigate(getPath(ROUTES.SETTINGS_TENANT_ADMIN));
         } catch (error) {
             console.log(error);
             dispatch(
@@ -95,7 +95,7 @@ const TenantDetail = () => {
                                     icon={penToSquareIcon}
                                     onClick={() => {
                                         navigate(
-                                            getPath(ROUTES.TENANT_ADMIN_EDIT, {
+                                            getPath(ROUTES.SETTINGS_TENANT_ADMIN_EDIT, {
                                                 tenantShortName: resolvedTenant.short_name,
                                             }),
                                         );
