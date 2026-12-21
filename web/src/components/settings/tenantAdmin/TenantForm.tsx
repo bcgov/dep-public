@@ -1,10 +1,9 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'hooks';
-import { useRevalidator } from 'react-router';
+import { useRevalidator, useNavigate, useRouteLoaderData, Await } from 'react-router';
 import { deleteTenant } from 'services/tenantService';
 import { openNotification } from 'services/notificationService/notificationSlice';
 import { openNotificationModal } from 'services/notificationModalService/notificationModalSlice';
-import { useNavigate } from 'react-router';
 import { ROUTES, getPath } from 'routes/routes';
 import { Box, FormGroup, Skeleton } from '@mui/material';
 import { Button, TextAreaField, TextField } from 'components/common/Input';
@@ -15,7 +14,6 @@ import { Tenant } from 'models/tenant';
 import { Controller, useForm, SubmitHandler } from 'react-hook-form';
 import { uploadFile } from 'services/uploadedFileService';
 import { UploadGuidelines } from 'components/imageUpload/UploadGuidelines';
-import { Await, useRouteLoaderData } from 'react-router';
 import UnsavedWorkConfirmation from 'components/common/Navigation/UnsavedWorkConfirmation';
 
 export const TenantForm = ({
@@ -128,7 +126,7 @@ export const TenantForm = ({
                         },
                     ],
                     handleConfirm: () => {
-                        handleDeleteTenant(tenant.short_name);
+                        void handleDeleteTenant(tenant.short_name);
                     },
                 },
                 type: 'confirm',
