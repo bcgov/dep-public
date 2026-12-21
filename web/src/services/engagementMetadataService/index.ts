@@ -2,7 +2,7 @@ import http from 'apiManager/httpRequestHandler';
 import { EngagementMetadata, MetadataTaxonModify, MetadataTaxon } from 'models/engagement';
 import Endpoints from 'apiManager/endpoints';
 import { replaceUrl } from 'helper';
-import { MetadataFilter } from 'components/metadataManagement/types';
+import { MetadataFilter } from 'components/settings/metadata/types';
 
 export const getEngagementMetadata = async (engagementId: number): Promise<EngagementMetadata[]> => {
     const url = replaceUrl(Endpoints.EngagementMetadata.GET_BY_ENG, 'engagement_id', String(engagementId));

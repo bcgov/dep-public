@@ -62,7 +62,6 @@ export const ROUTES = {
     ENGAGEMENT_DASHBOARD: '/manage/engagements/:engagementId/dashboard/:dashboardType',
     SLUG_COMMENTS_DASHBOARD: '/manage/:slug/comments/:dashboardType',
     SLUG_DASHBOARD: '/manage/:slug/dashboard/:dashboardType',
-    METADATA_MANAGEMENT: '/manage/metadata',
     TENANT_ADMIN: '/manage/tenantadmin',
     TENANT_ADMIN_CREATE: '/manage/tenantadmin/create',
     TENANT_ADMIN_DETAIL: '/manage/tenantadmin/:tenantShortName/detail',

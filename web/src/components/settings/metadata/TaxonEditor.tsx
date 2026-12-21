@@ -27,11 +27,13 @@ import { Else, If, Then } from 'react-if';
 import { TaxonCard, TaxonCardSkeleton } from './TaxonCard';
 import { Button } from 'components/common/Input/Button';
 import { faArrowsFromLine, faArrowsToLine, faPlusCircle } from '@fortawesome/pro-regular-svg-icons';
-import { BodyText, Heading1 } from 'components/common/Typography';
+import { BodyText, Heading2 } from 'components/common/Typography';
 import { DarkTheme, BaseTheme } from 'styles/Theme';
+import { useAppSelector } from 'hooks';
 
 export const TaxonEditor = () => {
     const theme = useTheme();
+    const tenant = useAppSelector((state) => state.tenant);
     const isSmallScreen = useMediaQuery(theme.breakpoints.down('lg'));
     const { metadataTaxa, reorderMetadataTaxa, createMetadataTaxon, selectedTaxon, setSelectedTaxonId, isLoading } =
         useContext(ActionContext);
@@ -141,12 +143,10 @@ export const TaxonEditor = () => {
     return (
         <Grid container size={12} gap={1}>
             <Grid size={12}>
-                <Heading1 mt={0} mb={1}>
-                    Metadata Management
-                </Heading1>
-            </Grid>
-            <Grid size={12}>
-                <BodyText mb={1}>Manage the ways metadata is collected and organized for your engagements.</BodyText>
+                <Heading2 decorated mt={0} mb={1}>
+                    Metadata
+                </Heading2>
+                <BodyText mb={1}>Organize the metadata fields used across engagements in {tenant.name}.</BodyText>
             </Grid>
             <Grid size={12} container gap={2} my={'0.5rem'}>
                 <Button
