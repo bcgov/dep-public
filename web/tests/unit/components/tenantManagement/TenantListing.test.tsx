@@ -23,6 +23,8 @@ const mockTenantTwo = {
     short_name: 'tenanttwo',
 };
 
+let mockCurrentTenantShortName = 'tenantone';
+
 global['Request'] = jest.fn().mockImplementation((input: string = '', init: RequestInit = {}) => ({
     // React Router data APIs call toUpperCase on request.method; default to GET
     method: (init.method || 'GET').toUpperCase(),
@@ -58,11 +60,12 @@ jest.mock('components/common/Navigation/Breadcrumb', () => ({
 
 jest.mock('react-redux', () => ({
     ...jest.requireActual('react-redux'),
-    useSelector: jest.fn(() => {
-        return {
+    useSelector: jest.fn((selector) =>
+        selector({
             roles: [USER_ROLES.SUPER_ADMIN],
-        };
-    }),
+            tenant: { short_name: mockCurrentTenantShortName },
+        }),
+    ),
     useDispatch: jest.fn(() => jest.fn()),
 }));
 
@@ -88,6 +91,7 @@ jest.mock('react-router', () => ({
 describe('Tenant Listing Page tests', () => {
     beforeEach(() => {
         setupEnv();
+        mockCurrentTenantShortName = 'tenantone';
     });
 
     test('Tenant listing is rendered', async () => {
@@ -100,5 +104,23 @@ describe('Tenant Listing Page tests', () => {
 
             expect(screen.getByText('Add Tenant')).toBeVisible();
         });
+    });
+
+    test('current tenant is highlighted and listed first', async () => {
+        mockCurrentTenantShortName = mockTenantTwo.short_name;
+        render(<TenantListingPage />);
+
+        const currentTenantLabel = await screen.findByText('Current');
+        const currentTenantLink = currentTenantLabel.closest('a');
+        const otherTenantLink = screen.getByText('Tenant One').closest('a');
+
+        expect(currentTenantLabel).toBeVisible();
+        expect(currentTenantLink).not.toBeNull();
+        expect(otherTenantLink).not.toBeNull();
+        expect(
+            currentTenantLink &&
+                otherTenantLink &&
+                currentTenantLink.compareDocumentPosition(otherTenantLink) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
     });
 });
