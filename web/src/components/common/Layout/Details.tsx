@@ -26,7 +26,8 @@ export const DetailsContainer = ({ children, ...formContainerProps }: GridProps)
             direction="column"
             justifyContent="center"
             alignItems="center"
-            bgcolor="gray.10"
+            bgcolor="blue.10"
+            borderRadius="16px"
             gap={3}
             {...formContainerProps}
         >
@@ -41,16 +42,15 @@ export const DetailsContainer = ({ children, ...formContainerProps }: GridProps)
  * The component supports an optional `invisible` prop to control whether the background is visible or transparent.
  * @param {Object} props - The component props.
  * @param {React.ReactNode} props.children - The content to display within the detail section.
- * @param {boolean} [props.invisible=false] - If true, the background will be transparent; otherwise, it will be white.
- * @param {GridProps} [props.containerProps] - Additional properties for the Box component.
+ * @param {GridProps} [props.containerProps] - Additional properties for the Grid component.
  * @returns {JSX.Element} A styled Box component that serves as a detail section.
  * @example
- * <Detail invisible={false}>
+ * <Detail>
  *     <h2>Detail Title</h2>
  *     <p>This is some detailed information.</p>
  * </Detail>
  */
-export const Detail = ({ children, invisible, ...containerProps }: { invisible?: boolean } & GridProps) => {
+export const Detail = ({ children, ...containerProps }: GridProps) => {
     return (
         <Grid
             size={12}
@@ -58,13 +58,11 @@ export const Detail = ({ children, invisible, ...containerProps }: { invisible?:
             container={containerProps.container === false ? false : true}
             className="dep-layout-detail"
             direction="column"
-            padding={2}
             rowSpacing={1}
             gap={1}
             alignItems="flex-start"
             alignSelf="stretch"
             borderRadius={0.5}
-            bgcolor={invisible ? 'transparent' : 'background.paper'}
             {...containerProps}
         >
             {children}

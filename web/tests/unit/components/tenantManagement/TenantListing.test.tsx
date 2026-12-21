@@ -90,14 +90,13 @@ describe('Tenant Listing Page tests', () => {
         setupEnv();
     });
 
-    test('Tenant table is rendered', async () => {
+    test('Tenant listing is rendered', async () => {
         render(<TenantListingPage />);
 
         await waitFor(() => {
+            expect(screen.getByRole('heading', { name: 'Tenant instances (2)' })).toBeVisible();
             expect(screen.getByText('Tenant One')).toBeVisible();
             expect(screen.getByText('Tenant Two')).toBeVisible();
-            expect(screen.getByText('Description One')).toBeVisible();
-            expect(screen.getByText('Description Two')).toBeVisible();
 
             expect(screen.getByText('Add Tenant')).toBeVisible();
         });

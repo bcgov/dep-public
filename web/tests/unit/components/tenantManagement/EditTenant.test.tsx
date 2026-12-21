@@ -89,6 +89,7 @@ jest.mock('@mui/material', () => ({
 jest.mock('components/common/Typography/', () => ({
     Heading1: ({ children }: { children: ReactNode }) => <h1>{children}</h1>,
     Heading2: ({ children }: { children: ReactNode }) => <h2>{children}</h2>,
+    Heading3: ({ children }: { children: ReactNode }) => <h3>{children}</h3>,
     BodyText: ({ children }: { children: ReactNode }) => <p>{children}</p>,
 }));
 
@@ -150,9 +151,8 @@ describe('Tenant Editing Page tests', () => {
     test('Tenant edit page is rendered', async () => {
         renderPage();
         await waitFor(() => {
-            expect(screen.getByText('Edit Tenant Instance')).toBeVisible();
-            expect(screen.getByText('Tenant Details')).toBeVisible();
-            expect(screen.getByText('* Required fields')).toBeVisible();
+            expect(screen.getByText('Tenant Admin', { selector: 'h2' })).toBeVisible();
+            expect(screen.getByText('Tenant One', { selector: 'h3' })).toBeVisible();
         });
 
         // The data should already be fetched if the header is displayed
@@ -174,8 +174,8 @@ describe('Tenant Editing Page tests', () => {
         });
 
         // Check that the buttons are visible
-        expect(screen.getByText('Update')).toBeVisible();
-        expect(screen.getByText('Update')).toBeDisabled(); // Button should be disabled until form is edited
+        expect(screen.getByText('Save')).toBeVisible();
+        expect(screen.getByText('Save')).toBeDisabled(); // Button should be disabled until form is edited
         expect(screen.getByText('Cancel')).toBeVisible();
     });
 
@@ -183,7 +183,7 @@ describe('Tenant Editing Page tests', () => {
         renderPage();
         await editField('Name', 'New Name');
         await waitFor(() => {
-            expect(screen.getByText('Update')).not.toBeDisabled();
+            expect(screen.getByText('Save')).not.toBeDisabled();
         });
     });
 
@@ -192,7 +192,7 @@ describe('Tenant Editing Page tests', () => {
         await editField('Email', 'invalid-email');
         await waitFor(() => {
             expect(screen.getByText("That doesn't look like a valid email...")).toBeVisible();
-            expect(screen.getByText('Update')).toBeDisabled();
+            expect(screen.getByText('Save')).toBeDisabled();
         });
     });
 
@@ -201,7 +201,7 @@ describe('Tenant Editing Page tests', () => {
         await editField('shortname', 'invalid shortname');
         await waitFor(() => {
             expect(screen.getByText('Your input contains invalid symbols')).toBeVisible();
-            expect(screen.getByText('Update')).toBeDisabled();
+            expect(screen.getByText('Save')).toBeDisabled();
         });
     });
 
@@ -212,7 +212,7 @@ describe('Tenant Editing Page tests', () => {
         fireEvent.blur(field);
         await waitFor(() => {
             expect(screen.getByText('This input is too long!')).toBeVisible();
-            expect(screen.getByText('Update')).toBeDisabled();
+            expect(screen.getByText('Save')).toBeDisabled();
         });
     });
 
@@ -221,17 +221,17 @@ describe('Tenant Editing Page tests', () => {
         await user.click(screen.getByText('Cancel'));
         await waitFor(() => {
             expect(navigate).toHaveBeenCalledTimes(1);
-            expect(navigate).toHaveBeenCalledWith(`/manage/tenantadmin/${mockTenant.short_name}/detail`);
+            expect(navigate).toHaveBeenCalledWith('/manage/settings/tenant-admin');
         });
     });
 
-    test('Update button calls updateTenant action', async () => {
+    test('Save button calls updateTenant action', async () => {
         renderPage();
         await editField('Name', 'New Name');
         await waitFor(() => {
-            expect(screen.getByText('Update')).not.toBeDisabled();
+            expect(screen.getByText('Save')).not.toBeDisabled();
         });
-        await user.click(screen.getByText('Update'));
+        await user.click(screen.getByText('Save'));
         await waitFor(() => {
             expect(tenantService.updateTenant).toHaveBeenCalledTimes(1);
         });

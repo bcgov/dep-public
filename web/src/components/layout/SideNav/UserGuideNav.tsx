@@ -71,8 +71,6 @@ const UserGuideNav = () => {
         [getPath(ROUTES.USER_DETAILS, { userId: SAMPLE_IDS.userId })]: `${HELP_URL}/posts/user-details/`,
         [getPath(ROUTES.SETTINGS_TENANT_ADMIN)]: `${HELP_URL}/posts/tenant-admin/`,
         [getPath(ROUTES.SETTINGS_TENANT_ADMIN_CREATE)]: `${HELP_URL}/posts/tenant-admin/#create-tenant`,
-        [getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, { tenantShortName: SAMPLE_IDS.tenantShortName })]:
-            `${HELP_URL}/posts/tenant-admin/#view-tenant-details`,
         [getPath(ROUTES.SETTINGS_TENANT_ADMIN_EDIT, { tenantShortName: SAMPLE_IDS.tenantShortName })]:
             `${HELP_URL}/posts/tenant-details/#edit-tenant`,
     };

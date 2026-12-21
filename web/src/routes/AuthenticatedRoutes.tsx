@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate, Route, Outlet } from 'react-router';
+import { Navigate, Route } from 'react-router';
 
 import { USER_ROLES } from 'services/userService/constants';
 import LazyRoute, { resolveLazyRouteTree } from './LazyRoute';
@@ -378,7 +378,7 @@ const AuthenticatedRoutes = resolveLazyRouteTree(
                                     data.tenant.then((t) => {
                                         const routeArgs = { tenantShortName: t.short_name };
                                         return {
-                                            link: getPath(ROUTES.SETTINGS_TENANT_ADMIN_DETAIL, routeArgs),
+                                            link: getPath(ROUTES.SETTINGS_TENANT_ADMIN_EDIT, routeArgs),
                                             name: t.name,
                                         };
                                     }),
@@ -386,14 +386,8 @@ const AuthenticatedRoutes = resolveLazyRouteTree(
                             shouldRevalidate={({ currentParams, nextParams }) =>
                                 currentParams.tenantShortName !== nextParams.tenantShortName
                             }
-                        >
-                            <LazyRoute index ComponentLazy={() => import('components/settings/tenantAdmin/Detail')} />
-                            <LazyRoute
-                                path="edit"
-                                ComponentLazy={() => import('components/settings/tenantAdmin/Edit')}
-                                handle={{ crumb: () => ({ name: 'Edit' }) }}
-                            />
-                        </LazyRoute>
+                            ComponentLazy={() => import('components/settings/tenantAdmin/Edit')}
+                        />
                     </LazyRoute>
                     <LazyRoute
                         path="header-and-footer"

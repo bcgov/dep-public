@@ -78,6 +78,7 @@ jest.mock('@mui/material', () => ({
 jest.mock('components/common/Typography/', () => ({
     Heading1: ({ children }: { children: ReactNode }) => <h1>{children}</h1>,
     Heading2: ({ children }: { children: ReactNode }) => <h2>{children}</h2>,
+    Heading3: ({ children }: { children: ReactNode }) => <h3>{children}</h3>,
     BodyText: ({ children }: { children: ReactNode }) => <p>{children}</p>,
 }));
 
@@ -125,18 +126,13 @@ jest.mock('components/common/Navigation/Breadcrumb', () => ({
 const router = createMemoryRouter(
     [
         {
-            path: '/tenantadmin/create',
+            path: '/settings/tenant-admin/create',
             element: <TenantCreationPage />,
             id: 'tenant',
         },
     ],
-    { initialEntries: ['/tenantadmin/create'] },
+    { initialEntries: ['/settings/tenant-admin/create'] },
 );
-
-jest.mock('react-redux', () => ({
-    ...jest.requireActual('react-redux'),
-    useDispatch: jest.fn(() => jest.fn()),
-}));
 
 describe('Tenant Creation Page tests', () => {
     const editField = (placeholder: string, value: string) => {
@@ -150,13 +146,12 @@ describe('Tenant Creation Page tests', () => {
         user = userEvent.setup();
         jest.spyOn(reactRouter, 'useNavigate').mockReturnValue(navigate);
         renderResult = render(<RouterProvider router={router} />);
-        await screen.findByText('Create tenant');
+        await screen.findByText('Tenant Admin', { selector: 'h2' });
     });
 
     test('Tenant creation page is rendered', async () => {
-        expect(screen.getByText('Create tenant')).toBeVisible();
-        expect(screen.getByText('Tenant Details')).toBeVisible();
-        expect(screen.getByText('* Required fields')).toBeVisible();
+        expect(screen.getByText('Tenant Admin', { selector: 'h2' })).toBeVisible();
+        expect(screen.getByText('New Tenant', { selector: 'h3' })).toBeVisible();
 
         // The page should be fetching the tenant data to validate the short name
         expect(useRouteLoaderData).toHaveBeenCalledWith('tenant-admin');
@@ -175,9 +170,9 @@ describe('Tenant Creation Page tests', () => {
         expect(screen.getByTestId('tenant-form/image-description')).toContainValue('');
 
         // Check that the buttons are visible
-        expect(screen.getByText('Create Instance')).toBeVisible();
+        expect(screen.getByText('Create tenant')).toBeVisible();
         // Button should be disabled until form is completed
-        expect(screen.getByText('Create Instance')).toBeDisabled();
+        expect(screen.getByText('Create tenant')).toBeDisabled();
         expect(screen.getByText('Cancel')).toBeVisible();
     });
 
@@ -188,19 +183,19 @@ describe('Tenant Creation Page tests', () => {
         editField('shortname', 'newname');
         editField('Title', 'New Title');
         editField('Description', 'New Description');
-        await waitFor(() => expect(screen.getByText('Create Instance')).toBeEnabled());
+        await waitFor(() => expect(screen.getByText('Create tenant')).toBeEnabled());
     });
 
     test('Email throws error if invalid', async () => {
         editField('Email', 'invalid-email');
         expect(await screen.findByText("That doesn't look like a valid email...")).toBeVisible();
-        expect(screen.getByText('Create Instance')).toBeDisabled();
+        expect(screen.getByText('Create tenant')).toBeDisabled();
     });
 
     test('Short name throws error if invalid', async () => {
         editField('shortname', 'invalid shortname');
         expect(await screen.findByText('Your input contains invalid symbols')).toBeVisible();
-        expect(screen.getByText('Create Instance')).toBeDisabled();
+        expect(screen.getByText('Create tenant')).toBeDisabled();
     });
 
     test('Character limit is enforced on fields', async () => {
@@ -208,26 +203,26 @@ describe('Tenant Creation Page tests', () => {
         fireEvent.change(field, { target: { value: 'a'.repeat(256) } });
         fireEvent.blur(field);
         expect(await screen.findByText('This input is too long!')).toBeVisible();
-        expect(screen.getByText('Create Instance')).toBeDisabled();
+        expect(screen.getByText('Create tenant')).toBeDisabled();
     });
 
     test('Unique short name is enforced', async () => {
         editField('shortname', mockTenant.short_name);
         expect(await screen.findByText('This short name is already in use')).toBeVisible();
-        expect(screen.getByText('Create Instance')).toBeDisabled();
+        expect(screen.getByText('Create tenant')).toBeDisabled();
     });
 
     test('Cancel button navigates back to tenant listing page', async () => {
         await user.click(screen.getByText('Cancel'));
         expect(
             shouldBlockNavigation({
-                nextLocation: { pathname: '/manage/tenantadmin' },
-                currentLocation: { pathname: '/manage/tenantadmin/1/detail' },
+                nextLocation: { pathname: '/manage/settings/tenant-admin' },
+                currentLocation: { pathname: '/manage/settings/tenant-admin/1' },
             }),
             // Navigation should not be blocked since the form is untouched
         ).toBe(false);
         await waitFor(() => {
-            expect(navigate).toHaveBeenNthCalledWith(1, '/manage/tenantadmin');
+            expect(navigate).toHaveBeenNthCalledWith(1, '/manage/settings/tenant-admin');
         });
     });
 
@@ -235,21 +230,21 @@ describe('Tenant Creation Page tests', () => {
         editField('Name', 'New Name');
         await user.click(screen.getByText('Cancel'));
         await waitFor(() => {
-            expect(navigate).toHaveBeenNthCalledWith(1, '/manage/tenantadmin');
+            expect(navigate).toHaveBeenNthCalledWith(1, '/manage/settings/tenant-admin');
         });
         // navigate() is a mock fn, so we have to simulate the blocker ourselves
         expect(
             shouldBlockNavigation({
-                nextLocation: { pathname: '/manage/tenantadmin' },
-                currentLocation: { pathname: '/manage/tenantadmin/1/detail' },
+                nextLocation: { pathname: '/manage/settings/tenant-admin' },
+                currentLocation: { pathname: '/manage/settings/tenant-admin/1' },
             }),
             // Navigation should be blocked since the form is dirty and the path is different
         ).toBe(true);
         const blocker = {
             state: 'blocked' as const,
             location: {
-                pathname: '/manage/tenantadmin',
-                state: { from: '/manage/tenantadmin/1/detail' },
+                pathname: '/manage/settings/tenant-admin',
+                state: { from: '/manage/settings/tenant-admin/1' },
                 search: '',
                 hash: '',
                 key: 'foo',
@@ -274,8 +269,8 @@ describe('Tenant Creation Page tests', () => {
         editField('shortname', 'newname');
         editField('Title', 'New Title');
         editField('Description', 'New Description');
-        await waitFor(() => expect(screen.getByText('Create Instance')).toBeEnabled());
-        await user.click(screen.getByText('Create Instance'));
+        await waitFor(() => expect(screen.getByText('Create tenant')).toBeEnabled());
+        await user.click(screen.getByText('Create tenant', { selector: 'button' }));
         const updatedTenant = {
             name: 'New Name',
             title: 'New Title',
