@@ -64,8 +64,8 @@ export const FormField = ({
                 <Grid size={12}>
                     <BodyText bold className="dep-input-form-field-title">
                         {title}
-                        {required && title && <span title="(Required)">*</span>}
-                        {optional && title && <span style={{ fontWeight: '400' }}> (Optional)</span>}
+                        {required && title && <BodyText component="span"> (required)</BodyText>}
+                        {optional && title && <span style={{ fontWeight: '400' }}> (optional)</span>}
                     </BodyText>
                 </Grid>
                 <Grid size={12} sx={{ mb: '8px' }}>

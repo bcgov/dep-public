@@ -99,7 +99,7 @@ class Tenant(Resource):
             TenantService().delete(tenant_short_name)
             return {'status': 'success', 'message': 'Tenant deleted successfully'}, HTTPStatus.OK
         except KeyError as err:
-            return str(err), HTTPStatus.INTERNAL_SERVER_ERROR
+            return str(err), HTTPStatus.NOT_FOUND
         except ValueError as err:
             return str(err), HTTPStatus.INTERNAL_SERVER_ERROR
 

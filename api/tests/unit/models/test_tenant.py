@@ -18,6 +18,7 @@ Test suite to ensure that the Tenant model routines are working as expected.
 import pytest
 from faker import Faker
 
+from api.models.engagement_metadata import EngagementMetadata, MetadataTaxon
 from api.models.tenant import Tenant as TenantModel
 from tests.utilities.factory_utils import factory_tenant_model
 from tests.utilities.factory_scenarios import TestTenantInfo
@@ -66,6 +67,31 @@ def test_delete_tenant(session):
     tenant.delete()
     deleted_tenant = TenantModel.find_by_id(tenant_id)
     assert deleted_tenant is None
+
+
+@pytest.mark.parametrize('load_taxa', [False, True])
+def test_delete_tenant_with_metadata_taxa(session, load_taxa):
+    """Tenant deletion cascades to taxa and entries, even if the taxa are loaded."""
+    tenant = factory_tenant_model()
+    other_tenant = factory_tenant_model({**TestTenantInfo.tenant1, 'short_name': 'OTHER'})
+    taxon = MetadataTaxon(tenant_id=tenant.id, name='Region', position=1)
+    other_taxon = MetadataTaxon(tenant_id=other_tenant.id, name='Region', position=1)
+    session.add_all([taxon, other_taxon])
+    session.flush()
+    entry = EngagementMetadata(taxon_id=taxon.id, value='Example')
+    session.add(entry)
+    session.commit()
+    tenant_id, taxon_id, entry_id, other_taxon_id = tenant.id, taxon.id, entry.id, other_taxon.id
+    session.expire(tenant, ['metadata_taxa'])
+    if load_taxa:
+        assert len(tenant.metadata_taxa) == 1
+
+    tenant.delete()
+
+    assert TenantModel.find_by_id(tenant_id) is None
+    assert MetadataTaxon.query.filter_by(id=taxon_id).count() == 0
+    assert EngagementMetadata.query.filter_by(id=entry_id).count() == 0
+    assert MetadataTaxon.query.filter_by(id=other_taxon_id).count() == 1
 
 
 def test_find_tenant_by_nonexistent_id(session):
