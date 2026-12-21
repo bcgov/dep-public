@@ -9,6 +9,7 @@ import {
     faUserGear,
     faHouseUser,
     faMessagePen,
+    faCog,
 } from '@fortawesome/pro-regular-svg-icons';
 import { ROUTES, getPath } from 'routes/routes';
 export interface Route {
@@ -38,6 +39,14 @@ export const Routes: Route[] = [
         authenticated: false,
         allowedRoles: [],
         icon: faSquarePollHorizontal,
+    },
+    {
+        name: 'Settings',
+        path: getPath(ROUTES.SETTINGS),
+        base: getPath(ROUTES.SETTINGS),
+        authenticated: true,
+        allowedRoles: [USER_ROLES.MANAGE_METADATA, USER_ROLES.VIEW_LANGUAGES],
+        icon: faCog,
     },
     {
         name: 'Metadata',

@@ -1,3 +1,11 @@
+## December 16, 2026
+- **Feature** Added Settings section framework [🎟️ DEP-446](https://citz-gdx.atlassian.net/browse/DEP-446)
+  - Created reusable tab components for common app navigation patterns
+    - Added BrandedTab and BrandedTabList components to reuse styling for tabs across the app
+    - Added RoutedTabs component to handle routing and active tab state with React Router
+  - Replaced existing tab implementations with the new reusable tab components
+  - Added stub pages for each settings tab and their corresponding routes
+
 ## November 23, 2026
 
 - Updated footer to match design system [🎟️ DEP-433](https://citz-gdx.atlassian.net/browse/DEP-433)
