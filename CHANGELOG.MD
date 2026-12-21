@@ -1,4 +1,9 @@
 ## December 16, 2026
+
+- **Chore** Moved language management to the Settings section [🎟️ DEP-451](https://citz-gdx.atlassian.net/browse/DEP-451)
+  - Updated paths and imports to reflect the new location in the Settings section and removed old sidenav entry
+  - Updated loader usage to remove a duplicated request for tenant languages
+
 - **Feature** Added Settings section framework [🎟️ DEP-446](https://citz-gdx.atlassian.net/browse/DEP-446)
   - Created reusable tab components for common app navigation patterns
     - Added BrandedTab and BrandedTabList components to reuse styling for tabs across the app

@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { getLanguages, getTenantLanguages, postTenantLanguage, deleteTenantLanguage } from 'services/languageService';
+import { getLanguages, postTenantLanguage, deleteTenantLanguage } from 'services/languageService';
 import { Language } from 'models/language';
-import { Heading1, BodyText } from 'components/common/Typography/';
+import { Heading2, BodyText } from 'components/common/Typography/';
 import { useAppDispatch } from 'hooks';
 import { openNotification } from 'services/notificationService/notificationSlice';
 import { Grid2 as Grid } from '@mui/material';
+import { Awaited } from 'utils';
+import { useLoaderData } from 'react-router';
+import { LanguageLoaderData } from 'engagements/admin/config/LanguageLoader';
 
 export const addOrRemoveLanguage = async (
     tenantId: string,
@@ -39,7 +41,6 @@ const LanguageAdminPanel = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [tenantId] = useState(sessionStorage.getItem('tenantId'));
     const dispatch = useAppDispatch();
-    const isSmallScreen = useMediaQuery('(min-width:700px)');
 
     const fetchAndSortLanguages = async () => {
         setIsLoading(true);
@@ -49,12 +50,12 @@ const LanguageAdminPanel = () => {
         setIsLoading(false);
     };
 
-    const fetchTenantLanguages = async (tenantId: string) => {
-        const fetchedTenantLanguages = await getTenantLanguages(tenantId);
-        setExistingTenantLanguages(fetchedTenantLanguages);
-    };
+    const tenantLanguages = useLoaderData<Awaited<LanguageLoaderData>>().languages;
+    useEffect(() => {
+        setExistingTenantLanguages(tenantLanguages);
+    }, [tenantLanguages]);
 
-    const handleLanguagesChange = async (newTenantLanguages: Language[]): Promise<void> => {
+    const handleLanguagesChange = (newTenantLanguages: Language[]): void => {
         setIsLoading(true);
         if (!tenantId) return;
         addOrRemoveLanguage(tenantId, newTenantLanguages, existingTenantLanguages)
@@ -81,21 +82,20 @@ const LanguageAdminPanel = () => {
 
     useEffect(() => {
         if (!tenantId) return;
-        fetchAndSortLanguages();
-        fetchTenantLanguages(tenantId);
+        void fetchAndSortLanguages();
     }, []);
 
     return (
-        <Grid container data-testid="language-admin-panel" spacing={2}>
+        <Grid container data-testid="language-admin-panel">
             <Grid size={12}>
-                <Heading1>Languages</Heading1>
+                <Heading2 decorated>Languages</Heading2>
             </Grid>
             <Grid size={12}>
-                <BodyText>Select which languages are available for translations.</BodyText>
+                <BodyText>Select which languages are available for translation.</BodyText>
             </Grid>
             {languages.length > 0 && (
                 <Autocomplete
-                    style={{ marginTop: '5%', marginBottom: '5%', width: isSmallScreen ? '50%' : '100%' }}
+                    sx={{ marginY: '2rem', maxWidth: '700px' }}
                     multiple
                     disableClearable={true}
                     options={languages}

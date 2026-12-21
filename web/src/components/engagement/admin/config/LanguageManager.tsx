@@ -39,7 +39,7 @@ export const LanguageManager = () => {
     const languageTypeValue = isSingleLanguage === null ? '' : languageCardinality;
 
     useEffect(() => {
-        fetcher.load(`${getPath(ROUTES.LANGUAGES)}/`);
+        fetcher.load(`${getPath(ROUTES.SETTINGS_LANGUAGES)}/`);
     }, []);
 
     return (

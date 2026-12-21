@@ -368,19 +368,18 @@ const AuthenticatedRoutes = resolveLazyRouteTree(
                     <LazyRoute path="homepage" ComponentLazy={() => import('components/settings/homepage')} />
                     <LazyRoute path="search" ComponentLazy={() => import('components/settings/search')} />
                     <LazyRoute path="metadata" ComponentLazy={() => import('components/settings/metadata')} />
-                    <LazyRoute path="languages" ComponentLazy={() => import('components/settings/languages')} />
+                    <LazyRoute
+                        path="languages"
+                        loaderLazy={() => import('engagements/admin/config/LanguageLoader')}
+                        ComponentLazy={() => import('components/settings/language')}
+                        handle={{ crumb: () => ({ name: 'Languages' }) }}
+                    />
                 </LazyRoute>
             </LazyRoute>
             <LazyRoute
                 path="metadata"
                 ComponentLazy={() => import('components/metadataManagement')}
                 handle={{ crumb: () => ({ name: 'Metadata Management' }) }}
-            />
-            <LazyRoute
-                path="languages"
-                loaderLazy={() => import('engagements/admin/config/LanguageLoader')}
-                ComponentLazy={() => import('components/language')}
-                handle={{ crumb: () => ({ name: 'Languages' }) }}
             />
             <LazyRoute
                 id="tenant-admin"
